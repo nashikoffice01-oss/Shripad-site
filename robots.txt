@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /civilra/download/
+Disallow: /civilra/get-civil-ra.html
+Disallow: /civilra/free-download.html
+Disallow: /civilra/thank-you.html
+Disallow: /thank-you.html
