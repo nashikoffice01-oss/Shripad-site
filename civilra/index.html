@@ -234,6 +234,18 @@
       <a class="btn btn-ghost" href="/webinar.html">Free Sunday Workshop</a>
     </div>
     <p class="hero-note">New to Civil RA? Join the free live workshop any Sunday and take the Student edition away with you.</p>
+
+    <div class="tolap">
+      <p><b>On your phone?</b> Civil RA runs on a Windows or Mac laptop or
+      desktop, in Chrome or Edge. Send yourself this page and open it when
+      you are back at your computer.</p>
+      <div class="row">
+        <a class="wa" id="shareWa" href="#">WhatsApp</a>
+        <a class="em" id="shareEm" href="#">Email</a>
+        <button class="cp" id="shareCp" type="button">Copy link</button>
+      </div>
+    </div>
+
     <div class="byline"><b>by Er. Shripad Khaparde</b> · B.E. (Civil), MBA · IIT Kharagpur certification<br>32+ years in Estimation, Tendering, Planning &amp; Budgeting — India &amp; Oman</div>
   </div>
 </header>
@@ -514,6 +526,23 @@
 #mp-box input{display:block;width:100%;box-sizing:border-box;padding:11px;margin-top:6px;border:2px solid #cfd8e3;border-radius:9px;font:500 15px Poppins,Arial,sans-serif}
 #mp-box label{display:block;margin-top:12px;font-size:13.5px;color:#4a5b6c;font-weight:600}
 #mp-box button.cl{border:0;color:#6b7a89;font-weight:500}
+
+/* --- send-to-laptop block, phones only --- */
+.tolap{display:none}
+@media(max-width:820px){
+  .tolap{display:block;background:#fff7ed;border:1px solid #f6d6ae;
+    border-left:4px solid var(--orange);border-radius:12px;
+    padding:16px 18px;margin:22px 0 4px}
+  .tolap b{color:var(--navy)}
+  .tolap p{margin:0 0 12px;font-size:15px;line-height:1.6;color:#3a4654}
+  .tolap .row{display:flex;gap:9px;flex-wrap:wrap}
+  .tolap a,.tolap button{flex:1 1 0;min-width:122px;text-align:center;
+    text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 10px;
+    border-radius:9px;border:0;cursor:pointer;font-family:inherit}
+  .tolap .wa{background:#25D366;color:#fff}
+  .tolap .em{background:var(--navy);color:#fff}
+  .tolap .cp{background:#fff;color:var(--navy);border:1.5px solid #cfd8e3}
+}
 </style>
 <div id="mp-bg"><div id="mp-box" role="dialog" aria-label="Send email"><h3>Send us an email</h3><p>Choose how you want to write to <b id="mp-a"></b></p>
 <label for="mp-cc">CC a copy to (optional), e.g. your manager</label><input id="mp-cc" type="email" placeholder="manager@company.com" autocomplete="off">
@@ -542,6 +571,33 @@
   bg.addEventListener('click',function(e){if(e.target===bg)bg.style.display='none'});
   document.getElementById('mp-c').onclick=function(){var b=this,t=document.getElementById('mp-a').textContent;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied: '+t},function(){b.textContent=t+' (copy manually)'});};
+})();
+</script>
+
+<script>
+(function(){
+  var U = location.origin + location.pathname;
+  var T = "Civil RA \u2014 rate analysis and BOQ software for estimators. Open on a laptop: ";
+  var wa = document.getElementById("shareWa");
+  var em = document.getElementById("shareEm");
+  var cp = document.getElementById("shareCp");
+  if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(T + U);
+  if (em) em.href = "mailto:?subject=" + encodeURIComponent("Civil RA \u2014 rate analysis software")
+        + "&body=" + encodeURIComponent(T + "\n\n" + U + "\n\nEr. Shripad Khaparde \u00b7 +91 99603 67890");
+  if (cp) cp.addEventListener("click", function(){
+    var done = function(){ cp.textContent = "Copied"; setTimeout(function(){ cp.textContent = "Copy link"; }, 1800); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(U).then(done, function(){});
+        return;
+      }
+    } catch(e){}
+    var t = document.createElement("textarea");
+    t.value = U; t.setAttribute("readonly",""); t.style.position="absolute"; t.style.left="-9999px";
+    document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); done(); } catch(e){}
+    document.body.removeChild(t);
+  });
 })();
 </script>
 </body>
