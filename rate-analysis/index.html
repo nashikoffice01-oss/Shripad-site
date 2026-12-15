@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WS6N9H39"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate Analysis in Civil Engineering — Complete Study Guide with Worked Examples</title>
+<meta name="description" content="Rate analysis explained for civil engineering students: material and labour coefficients, task work, lead and lift, overheads and profit, with seven fully worked examples — earthwork, PCC, RCC M20, brickwork, plaster, tiling and steel.">
+<meta name="author" content="Er. Shripad Khaparde">
+<link rel="canonical" href="https://www.shripadkhaparde.in/rate-analysis/">
+<meta property="og:title" content="Rate Analysis in Civil Engineering — Complete Study Guide">
+<meta property="og:description" content="Syllabus-aligned guide to rate analysis with seven fully worked examples, every step shown.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.shripadkhaparde.in/rate-analysis/">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a44;--navy-2:#1b3d5e;--orange:#f28c28;--orange-d:#d9771a;
+--ink:#1d2733;--muted:#5b6775;--rule:#e3e8ee;--bg:#f7f9fb;--green:#2f7d4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,Arial,Helvetica,sans-serif;color:var(--ink);
+background:#fff;line-height:1.72;font-size:16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+a{color:var(--orange-d)}
+
+/* header */
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;
+gap:16px;padding-top:12px;padding-bottom:12px;max-width:1100px}
+.brand{font-weight:700;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--orange)}
+.topnav{display:flex;gap:18px;flex-wrap:wrap}
+.topnav a{color:#dce5ee;text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+.topnav a:hover{color:#fff}
+.btn-nav{background:var(--orange);color:#fff !important;padding:8px 16px;
+border-radius:8px;font-weight:600;font-size:14.5px;text-decoration:none;white-space:nowrap}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;
+padding:48px 0 44px}
+.hero .wrap{max-width:860px}
+.eyebrow{display:inline-block;background:rgba(242,140,40,.18);color:#ffcc92;
+border:1px solid rgba(242,140,40,.4);padding:5px 14px;border-radius:20px;
+font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(27px,4.6vw,41px);line-height:1.22;margin:16px 0 12px;font-weight:700}
+.hero p{color:#c9d7e4;margin:0 0 6px;font-size:17px}
+.hero .by{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.17);
+font-size:14px;color:#aebecd}
+.hero .by b{color:#fff}
+
+/* layout */
+main{padding:38px 0 10px}
+h2{font-size:clamp(21px,3.2vw,27px);color:var(--navy);margin:44px 0 6px;
+line-height:1.3;font-weight:700;scroll-margin-top:72px}
+h2 .n{color:var(--orange);font-weight:700}
+h3{font-size:18.5px;color:var(--navy);margin:28px 0 6px;font-weight:600;scroll-margin-top:72px}
+h4{font-size:16px;color:var(--navy);margin:20px 0 4px;font-weight:600}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:7px}
+.lead{font-size:17.5px;color:#36414f}
+.alt{color:var(--muted);font-weight:400;font-size:12.5px}
+
+/* table of contents */
+.toc{background:var(--bg);border:1px solid var(--rule);border-radius:12px;
+padding:22px 26px;margin:28px 0}
+.toc h2{margin:0 0 10px;font-size:18px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+.toc li{margin-bottom:5px;break-inside:avoid}
+.toc a{text-decoration:none;color:var(--ink);font-size:14.5px}
+.toc a:hover{color:var(--orange-d);text-decoration:underline}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14.5px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:9px 11px;
+font-weight:600;font-size:13.5px;line-height:1.4}
+.tbl td{padding:8px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:nth-child(even) td{background:#fafbfc}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .sub td{background:#eef2f6 !important;font-weight:600}
+.tbl .tot td{background:var(--navy) !important;color:#fff;font-weight:700}
+.tbl .grp td{background:#f0ece4 !important;font-weight:600;color:var(--navy);
+font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* callouts */
+.box{border-left:4px solid var(--orange);background:#fdf6ee;
+padding:16px 20px;border-radius:0 10px 10px 0;margin:20px 0}
+.box.blue{border-left-color:var(--navy);background:#eff4f9}
+.box.green{border-left-color:var(--green);background:#eef7f1}
+.box p:last-child{margin-bottom:0}
+.box .t{font-weight:700;color:var(--navy);display:block;margin-bottom:5px}
+
+.formula{background:var(--navy);color:#eaf1f8;border-radius:10px;
+padding:16px 20px;margin:18px 0;font-size:15px;line-height:1.95;
+font-family:"Courier New",monospace;overflow-x:auto}
+.formula b{color:#ffc182}
+
+.ex{border:1px solid var(--rule);border-radius:12px;padding:24px 26px;margin:26px 0;
+background:#fff;box-shadow:0 2px 10px rgba(15,42,68,.05)}
+.ex .tag{display:inline-block;background:var(--orange);color:#fff;font-size:12px;
+font-weight:700;letter-spacing:.05em;padding:4px 11px;border-radius:5px;
+text-transform:uppercase;margin-bottom:10px}
+.ex h3{margin-top:0}
+.spec{font-size:14px;color:var(--muted);border-left:3px solid var(--rule);
+padding-left:14px;margin:0 0 16px}
+
+.q{background:var(--bg);border:1px solid var(--rule);border-radius:10px;
+padding:16px 20px;margin:14px 0}
+.q .ql{font-weight:600;color:var(--navy)}
+details.ans{margin-top:10px}
+details.ans summary{cursor:pointer;color:var(--orange-d);font-weight:600;font-size:14.5px}
+details.ans p{margin:10px 0 0;font-size:14.5px}
+
+.cta{background:var(--navy);color:#fff;border-radius:14px;padding:30px 32px;margin:40px 0}
+.cta h2{color:#fff;margin:0 0 10px}
+.cta p{color:#c9d7e4}
+.cta a.b{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;
+padding:12px 24px;border-radius:9px;font-weight:600;margin-top:10px;margin-right:10px}
+.cta a.g{display:inline-block;background:transparent;color:#fff;text-decoration:none;
+padding:12px 24px;border-radius:9px;font-weight:600;margin-top:10px;
+border:2px solid rgba(255,255,255,.45)}
+
+footer{background:var(--navy);color:#b9c8d6;margin-top:50px;padding:34px 0;
+font-size:14px;text-align:center}
+footer a{color:#ffc182;text-decoration:none}
+footer b{color:#fff}
+
+.updated{font-size:13.5px;color:var(--muted);text-align:center;margin:30px 0 0}
+.refs{font-size:14.5px}
+.refs li{margin-bottom:9px}
+
+@media(max-width:720px){
+  .toc ol{columns:1}
+  .topnav{display:none}
+  body{font-size:15.5px}
+  .ex{padding:18px 16px}
+  .tbl{font-size:13px}
+}
+@media print{
+  .topbar,.cta,.toc,footer .noprint{display:none}
+  body{font-size:10.5pt;line-height:1.55}
+  .wrap{max-width:100%;padding:0}
+  .hero{background:var(--navy) !important;-webkit-print-color-adjust:exact;
+  print-color-adjust:exact;padding:26px 24px}
+  .tbl th,.tbl .tot td,.formula{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tbl tr:nth-child(even) td,.box,.ex,.grp td,.sub td{-webkit-print-color-adjust:exact;
+  print-color-adjust:exact}
+  h2{page-break-after:avoid;margin-top:22px}
+  h3,h4{page-break-after:avoid}
+  .box,.tbl,.formula,.q{page-break-inside:avoid}
+  .ex{page-break-inside:auto;box-shadow:none;padding:14px 16px;margin:16px 0}
+  .ex .tag{page-break-after:avoid}
+  .toc{display:none}
+  .scroll{overflow:visible}
+  .pb{page-break-before:always}
+  a{color:var(--ink);text-decoration:none}
+  footer{background:#fff;color:#444;border-top:1px solid #ccc}
+  footer a,footer b{color:#444}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.shripadkhaparde.in/#shripad",
+      "name": "Er. Shripad Khaparde",
+      "jobTitle": "Civil Engineer, Estimation and Tendering Specialist",
+      "description": "Civil engineer with 32+ years of experience in estimation, tendering, planning and budgeting across India and Oman. Developer of Civil RA rate analysis software.",
+      "url": "https://www.shripadkhaparde.in/",
+      "email": "nashikoffice01@gmail.com"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.shripadkhaparde.in/rate-analysis/#article",
+      "headline": "Rate Analysis in Civil Engineering — Complete Study Guide with Worked Examples",
+      "description": "A syllabus-aligned guide to rate analysis for civil engineering students and estimators, covering material and labour coefficients, task work, lead and lift, overheads and profit, with seven fully worked examples.",
+      "url": "https://www.shripadkhaparde.in/rate-analysis/",
+      "inLanguage": "en-IN",
+      "dateModified": "2026-12-09",
+      "author": { "@id": "https://www.shripadkhaparde.in/#shripad" },
+      "publisher": { "@id": "https://www.shripadkhaparde.in/#shripad" },
+      "about": [
+        { "@type": "Thing", "name": "Rate analysis" },
+        { "@type": "Thing", "name": "Estimating and costing" },
+        { "@type": "Thing", "name": "Quantity surveying" },
+        { "@type": "Thing", "name": "Civil engineering" }
+      ],
+      "educationalLevel": "Undergraduate and diploma civil engineering",
+      "learningResourceType": "Study guide with worked examples",
+      "teaches": [
+        "Definition, purpose and importance of rate analysis",
+        "Factors affecting rate analysis",
+        "Deriving material quantities from a nominal mix using the dry volume factor",
+        "Task work and labour output constants",
+        "Lead, lift, water charges, overheads and contractor's profit",
+        "Using a Schedule of Rates (DSR and state SSR)",
+        "Preparing rate analysis for earthwork, PCC, RCC, brick masonry, plaster, tile flooring and steel reinforcement",
+        "Reproducing a hand-calculated rate analysis in rate analysis software"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.shripadkhaparde.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Rate Analysis Study Guide", "item": "https://www.shripadkhaparde.in/rate-analysis/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">Civil <span>RA</span></a>
+    <nav class="topnav">
+      <a href="#fundamentals">Fundamentals</a>
+      <a href="#materials">Materials</a>
+      <a href="#labour">Labour</a>
+      <a href="#examples">Worked examples</a>
+      <a href="#practice">Practice</a>
+    </nav>
+    <a class="btn-nav" href="/civilra/">Civil RA Software</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Study guide for civil engineering students</span>
+    <h1>Rate Analysis in Civil Engineering</h1>
+    <p class="lead" style="color:#dce8f3">Everything your syllabus asks for, with seven items worked
+    end to end — every quantity derived, every coefficient explained, every rupee accounted for.</p>
+    <p style="font-size:15px">Earthwork · PCC · RCC M20 · Brick masonry · Plaster · Vitrified tile flooring · Steel reinforcement</p>
+    <div class="by">
+      <b>Er. Shripad Khaparde</b> · B.E. (Civil), MBA · IIT Kharagpur certification<br>
+      32+ years in Estimation, Tendering, Planning &amp; Budgeting — India &amp; Oman
+    </div>
+  </div>
+</section>
+
+<main>
+<div class="wrap">
+
+<p class="lead">Most students can calculate quantities. Far fewer can say where a <b>rate</b> comes
+from. Yet in practice the rate is the whole game: get the quantity wrong and you lose an item,
+get the rate wrong and you lose the tender — or win it and lose money.</p>
+
+<p>This guide takes rate analysis from the definition in your textbook all the way to a priced
+BOQ item, in the order your syllabus teaches it. Nothing is skipped and no step is left as
+"hence the rate is". Work through it once with a calculator and you will be able to price
+any item put in front of you, in an examination hall or on a tender.</p>
+
+<p>Do it on paper first — that is what your examiner wants, and it is how you learn where
+each number comes from. Then build the same seven items in <b>Civil RA</b>, the rate analysis
+software written by the author of this guide, and watch the software arrive at the same rates.
+<a href="#software">Section 15</a> shows you how, and how to get the Student edition at no cost.</p>
+
+<div class="box blue">
+  <span class="t">Who this is for</span>
+  <p>Diploma and degree students taking <i>Estimating, Costing &amp; Valuation</i>,
+  <i>Quantity Surveying</i>, or <i>Estimation &amp; Costing</i>; and junior engineers preparing
+  their first rate analysis on site. The content follows the MSBTE K-scheme (course 314313,
+  Unit IV) and maps closely to the corresponding units of GTU, SPPU, Anna University, RTMNU
+  and AICTE model curricula.</p>
+</div>
+
+<div class="box green" style="text-align:center">
+  <span class="t" style="font-size:17px">Printable PDF — 28 pages</span>
+  <p style="margin-bottom:12px">The whole guide, formatted for A4, with the practice answers
+  included. Print it, mark it up, take it into the library.</p>
+  <a href="/rate-analysis/Rate-Analysis-Study-Guide.pdf" target="_blank" rel="noopener"
+     style="display:inline-block;background:var(--navy);color:#fff;text-decoration:none;
+     padding:11px 26px;border-radius:9px;font-weight:600">Open the PDF</a>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#syllabus">How this maps to your syllabus</a></li>
+    <li><a href="#fundamentals">What rate analysis is, and why</a></li>
+    <li><a href="#factors">Factors affecting a rate</a></li>
+    <li><a href="#buildup">The five cost heads</a></li>
+    <li><a href="#units">Units of measurement</a></li>
+    <li><a href="#materials">Material quantities from first principles</a></li>
+    <li><a href="#wastage">Wastage allowances</a></li>
+    <li><a href="#labour">Labour, task work and outturn</a></li>
+    <li><a href="#sundries">Lead, lift, water and sundries</a></li>
+    <li><a href="#overheads">Overheads and contractor's profit</a></li>
+    <li><a href="#sor">Schedule of Rates: DSR and SSR</a></li>
+    <li><a href="#examples">Seven fully worked examples</a></li>
+    <li><a href="#practice">Practice problems with answers</a></li>
+    <li><a href="#mistakes">Mistakes that cost marks</a></li>
+    <li><a href="#software">Practising it in Civil RA</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#references">IS codes and reference books</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================ -->
+<h2 id="syllabus"><span class="n">1.</span> How this maps to your syllabus</h2>
+
+<p>Rate analysis appears under different unit names across universities, but the examinable
+content is remarkably consistent. The table below shows the MSBTE K-scheme unit, which is among
+the most precisely worded, alongside the section of this guide that covers it.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:12%">Unit</th><th style="width:52%">Syllabus topic</th><th>Covered in</th></tr></thead>
+<tbody>
+<tr><td>4.1</td><td>Definition, purpose, importance and factors affecting rate analysis</td><td>Sections 2 and 3</td></tr>
+<tr><td>4.2</td><td>Sundry expenses: lead (standard and extra), lift, overhead charges, water charges, contractor's profit</td><td>Sections 9 and 10</td></tr>
+<tr><td>4.3</td><td>Procedure of rate analysis and market rate determination</td><td>Sections 4 and 11</td></tr>
+<tr><td>4.4</td><td>Task work: definition, factors affecting it, types, task work for different skilled labour</td><td>Section 8</td></tr>
+<tr><td>4.5</td><td>Categories of labour, daily wages, types and number of labourers for different items</td><td>Section 8</td></tr>
+<tr><td>4.6</td><td>Rate analysis for PCC; RCC (column, beam, lintel, slab); brick masonry; stone masonry; vitrified tile flooring; plastering</td><td>Section 12</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Typical weighting is <b>12 lecture hours and 14 of 70 theory marks</b>, with a compulsory
+practical requiring rate analysis of five items. In most degree courses the same material
+carries 9 to 12 hours under a unit titled <i>Rate Analysis and Costing</i>.</p>
+
+<div class="box">
+  <span class="t">The course outcome, in plain words</span>
+  <p>"Fix the rate for a given item of work using the relevant rate analysis technique."
+  Everything below exists to let you do exactly that.</p>
+</div>
+
+<!-- ============================================ -->
+<h2 id="fundamentals" class="pb"><span class="n">2.</span> What rate analysis is, and why it exists</h2>
+
+<p><b>Rate analysis</b> is the process of working out the cost of one unit of a finished item of
+work — one cubic metre of concrete, one square metre of plaster, one tonne of reinforcement — by
+adding up everything consumed in producing it: materials, labour, machinery, overheads and profit.</p>
+
+<p>The result is a single figure, the <b>rate</b>, which is then multiplied by the measured
+quantity in the Bill of Quantities to give the amount for that item.</p>
+
+<div class="formula">
+<b>Amount</b> = Quantity (from measurement) &times; <b>Rate</b> (from rate analysis)<br>
+<b>Estimated cost</b> = &Sigma; (Amount of all items) + contingency + supervision charges
+</div>
+
+<h3>Why it is done</h3>
+<ol>
+<li><b>To fix a defensible rate.</b> A rate backed by an analysis can be justified line by line
+to a client, an auditor or an arbitrator. A guessed rate cannot.</li>
+<li><b>To compare tenders.</b> When contractors quote wildly different rates for the same item,
+the analysis shows which one has misread the specification.</li>
+<li><b>To check that a rate is workable.</b> A contractor who quotes below his own analysed cost
+is buying the job — and usually buying a dispute.</li>
+<li><b>To revise rates when prices move.</b> Change the basic rate of cement in the analysis and
+every item containing cement updates correctly.</li>
+<li><b>To settle extra items.</b> Work not in the original BOQ is paid for on the basis of a rate
+analysis agreed between the parties.</li>
+<li><b>To plan resources.</b> The same analysis tells you how many bags of cement and how many
+mason-days the item will consume.</li>
+</ol>
+
+<div class="box green">
+  <span class="t">Worth remembering</span>
+  <p>An estimate answers <i>how much work</i>. A rate analysis answers <i>what one unit of that
+  work costs</i>. You need both, and the second is where the money is actually won or lost.</p>
+</div>
+
+<!-- ============================================ -->
+<h2 id="factors"><span class="n">3.</span> Factors affecting a rate</h2>
+
+<p>Two contractors analysing the same item will arrive at different rates, legitimately. These
+are the variables — and this list is a standard examination question.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:26%">Factor</th><th>How it moves the rate</th></tr></thead>
+<tbody>
+<tr><td><b>Specification</b></td><td>Grade of concrete, class of brick, mortar proportion, finish. The single biggest driver. Read the item description word by word.</td></tr>
+<tr><td><b>Quantity of work</b></td><td>Large quantities justify mechanisation and spread fixed costs; small isolated quantities cost more per unit.</td></tr>
+<tr><td><b>Location of site</b></td><td>Urban, rural or remote. Affects material carriage, labour availability and wages.</td></tr>
+<tr><td><b>Lead and lift</b></td><td>Horizontal distance and vertical height over which materials and spoil must be moved.</td></tr>
+<tr><td><b>Availability of material</b></td><td>Local sand versus sand carried 60 km changes a concrete rate materially.</td></tr>
+<tr><td><b>Labour wages and skill</b></td><td>Minimum wages notified by the State, plus the skill premium a good mason commands.</td></tr>
+<tr><td><b>Season and weather</b></td><td>Monsoon reduces output, raises dewatering and protection costs.</td></tr>
+<tr><td><b>Method and plant</b></td><td>Hand mixing versus batching plant; manual excavation versus excavator.</td></tr>
+<tr><td><b>Height and depth of work</b></td><td>Work above first floor or below ground needs staging, hoisting, shoring.</td></tr>
+<tr><td><b>Taxes and duties</b></td><td>GST, royalty on minor minerals, cess, octroi where applicable.</td></tr>
+<tr><td><b>Contract conditions</b></td><td>Defect liability period, retention, price escalation clause, payment terms.</td></tr>
+<tr><td><b>Overheads and profit</b></td><td>Establishment cost and the margin the contractor needs.</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================ -->
+<h2 id="buildup"><span class="n">4.</span> The five cost heads</h2>
+
+<p>Every rate analysis, from a village culvert to an airport runway, is built from the same five
+heads. Learn this skeleton and the rest is arithmetic.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:8%">#</th><th style="width:22%">Head</th><th>What it contains</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Material</b></td><td>Every material permanently incorporated in the work, at the site, including carriage and wastage. Cement, sand, aggregate, bricks, steel, tiles, admixture.</td></tr>
+<tr><td>2</td><td><b>Labour</b></td><td>All trades needed, in man-days per unit, at notified daily wages. Mason, carpenter, bar bender, helper, labourer, water carrier, charge-hand.</td></tr>
+<tr><td>3</td><td><b>Plant &amp; machinery</b></td><td>Hire or ownership cost of mixers, vibrators, excavators, hoists, pumps, plus fuel and operator where not separately listed.</td></tr>
+<tr><td>4</td><td><b>Overheads</b></td><td>Site establishment, supervision, stores, water, electricity, insurance, tools and plant, head-office share.</td></tr>
+<tr><td>5</td><td><b>Profit</b></td><td>The contractor's return on capital and risk.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="formula">
+Rate per unit =<br>
+&nbsp;&nbsp;<b>Material cost</b> (including wastage and carriage)<br>
++ <b>Labour cost</b> (man-days &times; daily wage)<br>
++ <b>Plant and machinery</b><br>
++ <b>Water charges</b> (commonly 1% to 1.5%)<br>
++ <b>Sundries / T&amp;P</b> (commonly 1% to 2%)<br>
+= Prime cost<br>
++ <b>Overheads and contractor's profit</b> (commonly 10% to 15%)<br>
+= <b>Rate for one unit of finished work</b>
+</div>
+
+<h3>The procedure, step by step</h3>
+<ol>
+<li>Read the item description and decide the <b>unit</b> (cum, sqm, metre, tonne, number).</li>
+<li>Choose a convenient <b>basis</b> — 1 cum, 10 cum, 10 sqm, 100 sqm — to keep the arithmetic clean.</li>
+<li>Work out the <b>quantity of each material</b> for that basis from first principles.</li>
+<li>Add a <b>wastage allowance</b> to each material.</li>
+<li>Price each material at the <b>rate at site</b>, including carriage.</li>
+<li>Work out the <b>man-days of each trade</b> from task work or standard coefficients.</li>
+<li>Price labour at <b>notified daily wages</b>.</li>
+<li>Add <b>plant, water and sundries</b>.</li>
+<li>Add <b>overheads and profit</b>.</li>
+<li>Divide by the basis to get the <b>rate per unit</b>, and round sensibly.</li>
+</ol>
+
+<!-- ============================================ -->
+<h2 id="units"><span class="n">5.</span> Units of measurement</h2>
+
+<p>The unit decides everything that follows, and it is laid down in <b>IS 1200</b> (Method of
+Measurement of Building and Civil Engineering Works). Choosing the wrong unit makes the whole
+analysis wrong, however good the arithmetic.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:46%">Item of work</th><th style="width:18%">Unit</th><th>Principle</th></tr></thead>
+<tbody>
+<tr><td>Earthwork in excavation and filling</td><td>cubic metre</td><td rowspan="4" style="vertical-align:middle">Work with appreciable <b>thickness in all three directions</b> is measured by volume</td></tr>
+<tr><td>Plain and reinforced cement concrete</td><td>cubic metre</td></tr>
+<tr><td>Brick and stone masonry</td><td>cubic metre</td></tr>
+<tr><td>Half-brick partition wall</td><td>square metre</td></tr>
+<tr><td>Plastering and pointing</td><td>square metre</td><td rowspan="5" style="vertical-align:middle">Work of <b>uniform small thickness</b> is measured by area</td></tr>
+<tr><td>Flooring, tiling, dado, skirting</td><td>square metre</td></tr>
+<tr><td>Painting, whitewashing, distempering</td><td>square metre</td></tr>
+<tr><td>Formwork / shuttering (contact area)</td><td>square metre</td></tr>
+<tr><td>Damp proof course</td><td>square metre</td></tr>
+<tr><td>Skirting, cornice, kerb, railing, pipe</td><td>metre</td><td>Uniform cross-section, measured by length</td></tr>
+<tr><td>Steel reinforcement, structural steel</td><td>tonne or quintal</td><td>Measured by weight</td></tr>
+<tr><td>Doors, windows, sanitary fittings</td><td>number</td><td>Counted items</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box">
+  <span class="t">Half-brick walls catch people out</span>
+  <p>A 115 mm (half-brick) partition is measured in <b>square metres</b>, not cubic metres,
+  because its thickness is fixed. A 230 mm (one-brick) wall is measured in cubic metres. The
+  same brick, the same mortar, two different units — and two different rate analyses.</p>
+</div>
+
+<!-- ============================================ -->
+<h2 id="materials" class="pb"><span class="n">6.</span> Material quantities from first principles</h2>
+
+<p>This is the part that separates a student who has understood rate analysis from one who has
+memorised a table. Learn the derivation and you can price any mix, including one you have never
+seen.</p>
+
+<h3>6.1 The dry volume factor</h3>
+
+<p>When cement, sand and aggregate are mixed with water, the fine particles fill the voids in the
+coarse material and the total volume <b>shrinks</b>. To obtain 1 cubic metre of finished wet
+concrete you must start with more than 1 cubic metre of dry ingredients.</p>
+
+<div class="formula">
+Dry volume = Wet volume &times; <b>1.54</b> &nbsp; (concrete, commonly 1.52 to 1.57)<br>
+Dry volume = Wet volume &times; <b>1.33</b> &nbsp; (cement mortar, commonly 1.27 to 1.35)
+</div>
+
+<p>Different authorities use slightly different factors. CPWD works to about 1.56 for nominal mix
+concrete; most Indian textbooks use 1.54; some state SSRs use 1.52. <b>Use the factor your
+examiner or your SSR uses, and state it at the top of your answer.</b> An examiner will accept
+any reasonable factor that is declared; marks are lost for not declaring it.</p>
+
+<h3>6.2 Deriving quantities for a nominal mix</h3>
+
+<p>For a nominal mix written as <b>a : b : c</b> (cement : fine aggregate : coarse aggregate by
+volume), with the sum <i>s</i> = a + b + c:</p>
+
+<div class="formula">
+Cement volume = (a / s) &times; 1.54 &nbsp; cum<br>
+Cement mass&nbsp;&nbsp; = Cement volume &times; <b>1440</b> kg/cum<br>
+Cement bags&nbsp;&nbsp; = Cement mass / 50 &nbsp; (or volume / 0.035)<br>
+Sand&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = Cement volume &times; b &nbsp; cum<br>
+Coarse aggregate = Cement volume &times; c &nbsp; cum
+</div>
+
+<p>Two constants to commit to memory: the bulk density of cement is <b>1440 kg per cubic
+metre</b>, and one 50 kg bag therefore occupies <b>0.0347 cum</b>, conventionally rounded to
+<b>0.035 cum</b> in textbook work.</p>
+
+<h4>Worked derivation — M20, nominal mix 1 : 1.5 : 3</h4>
+<div class="formula">
+s = 1 + 1.5 + 3 = <b>5.5</b><br>
+Cement = (1 / 5.5) &times; 1.54 = <b>0.28 cum</b> = 0.28 &times; 1440 = <b>403.2 kg</b> = <b>8.06 bags</b><br>
+Sand&nbsp;&nbsp; = 0.28 &times; 1.5 = <b>0.42 cum</b><br>
+Aggregate = 0.28 &times; 3 = <b>0.84 cum</b>
+</div>
+
+<p>The same arithmetic for the other mixes you are likely to be asked:</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Mix</th><th>Grade</th><th class="num">Sum</th><th class="num">Cement (cum)</th><th class="num">Cement (kg)</th><th class="num">Bags</th><th class="num">Sand (cum)</th><th class="num">Aggregate (cum)</th></tr></thead>
+<tbody>
+<tr><td>1 : 1 : 2</td><td>M25</td><td class="num">4.0</td><td class="num">0.385</td><td class="num">554.4</td><td class="num">11.09</td><td class="num">0.385</td><td class="num">0.770</td></tr>
+<tr><td>1 : 1.5 : 3</td><td>M20</td><td class="num">5.5</td><td class="num">0.280</td><td class="num">403.2</td><td class="num">8.06</td><td class="num">0.420</td><td class="num">0.840</td></tr>
+<tr><td>1 : 2 : 4</td><td>M15 / PCC</td><td class="num">7.0</td><td class="num">0.220</td><td class="num">316.8</td><td class="num">6.34</td><td class="num">0.440</td><td class="num">0.880</td></tr>
+<tr><td>1 : 3 : 6</td><td>M10 / lean</td><td class="num">10.0</td><td class="num">0.154</td><td class="num">221.8</td><td class="num">4.44</td><td class="num">0.462</td><td class="num">0.924</td></tr>
+<tr><td>1 : 4 : 8</td><td>M7.5 / PCC base</td><td class="num">13.0</td><td class="num">0.118</td><td class="num">170.6</td><td class="num">3.41</td><td class="num">0.474</td><td class="num">0.948</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box blue">
+  <span class="t">Nominal mix versus design mix</span>
+  <p>IS 456 permits nominal mixes only up to M20. M25 and above must be <b>design mixes</b>,
+  proportioned by a laboratory to achieve a target strength. In examinations M25 is still often
+  set as 1:1:2 for the arithmetic; on a real tender you would price a design mix from the mix
+  design report, which usually needs less cement than 1:1:2 implies.</p>
+</div>
+
+<h3>6.3 Mortar for brick masonry</h3>
+
+<p>Mortar quantity is not assumed — it is the space left between the bricks, and it is derived.</p>
+
+<p>A modular brick is <b>190 &times; 90 &times; 90 mm</b> (IS 1077). With a 10 mm joint all round
+it occupies 200 &times; 100 &times; 100 mm = 0.002 cum, so:</p>
+
+<div class="formula">
+Bricks per cum = 1 / 0.002 = <b>500 numbers</b><br>
+Solid brick volume = 500 &times; (0.19 &times; 0.09 &times; 0.09) = <b>0.7695 cum</b><br>
+Wet mortar = 1 &minus; 0.7695 = <b>0.2305 cum</b><br>
+Add 15% for frog filling, uneven joints and wastage = 0.2305 &times; 1.15 = 0.2651 cum<br>
+Dry mortar = 0.2651 &times; 1.25 = 0.3313 &asymp; <b>0.33 cum per cum of masonry</b>
+</div>
+
+<p>Then, for cement mortar 1 : 6 (sum = 7):</p>
+
+<div class="formula">
+Cement = 0.33 / 7 = 0.04714 cum = 0.04714 / 0.035 = <b>1.35 bags</b><br>
+Sand&nbsp;&nbsp; = (6 / 7) &times; 0.33 = <b>0.283 cum</b>
+</div>
+
+<div class="box">
+  <span class="t">A traditional brick gives a different answer</span>
+  <p>The older non-modular brick, 230 &times; 115 &times; 75 mm, gives roughly <b>414 bricks per
+  cum</b>, not 500. Always check which brick the item description specifies before reaching for
+  the 500 thumb rule.</p>
+</div>
+
+<h3>6.4 Mortar for plaster</h3>
+
+<p>Plaster is an area item of stated thickness, so the volume follows directly, and two allowances
+are added — one for the dry volume, one for the uneven background and wastage.</p>
+
+<div class="formula">
+For 10 sqm of 12 mm plaster:<br>
+Wet mortar = 10 &times; 0.012 = <b>0.12 cum</b><br>
+Dry volume = 0.12 &times; 1.33 = 0.1596 cum<br>
+Add 20% for uneven surface, scaffold losses and wastage = <b>0.1915 cum</b><br><br>
+In CM 1 : 6 &nbsp; Cement = 0.1915 / 7 = 0.02736 cum = <b>0.78 bag</b><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sand = (6 / 7) &times; 0.1915 = <b>0.164 cum</b>
+</div>
+
+<p>Usual thicknesses: <b>12 mm</b> internal walls, <b>15 mm</b> or <b>20 mm</b> external walls,
+<b>6 mm</b> ceiling. External plaster is often specified in two coats, measured once.</p>
+
+<!-- ============================================ -->
+<h2 id="wastage"><span class="n">7.</span> Wastage allowances</h2>
+
+<p>Material delivered is never equal to material built in. Breakage, spillage, over-ordering, the
+last half bag that sets in the rain — all of it is real cost and all of it belongs in the rate.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:34%">Material</th><th style="width:20%">Usual allowance</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>Cement</td><td>2% to 3%</td><td>Torn bags, spillage, setting in storage</td></tr>
+<tr><td>Sand and aggregate</td><td>3% to 5%</td><td>Spillage at stacking, loss at the mixer, ground contamination</td></tr>
+<tr><td>Bricks</td><td>3% to 5%</td><td>Breakage in unloading and handling, cut bricks at corners</td></tr>
+<tr><td>Steel reinforcement</td><td>3% to 5%</td><td>Cutting ends, laps, chairs and spacers</td></tr>
+<tr><td>Tiles and stone slabs</td><td>5% to 10%</td><td>Cutting at edges, breakage, pattern matching</td></tr>
+<tr><td>Paint</td><td>2% to 5%</td><td>Residue in containers, brush and roller loss</td></tr>
+<tr><td>Timber for formwork</td><td>Use a number of repetitions</td><td>Cost spread over 8 to 12 uses, not written off once</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box">
+  <span class="t">State the allowance, don't bury it</span>
+  <p>Write <i>"Cement 8.06 bags + 2% wastage = 8.23 bags"</i> rather than silently using 8.23.
+  An examiner can follow the first and must guess at the second. On a tender, a client auditing
+  your rate will ask the same question.</p>
+</div>
+
+<!-- ============================================ -->
+<h2 id="labour" class="pb"><span class="n">8.</span> Labour, task work and outturn</h2>
+
+<h3>8.1 Categories of labour</h3>
+
+<p>Labour is priced by trade and by skill class. The names below are those used on
+international tenders; where Indian practice and your textbook use a different word, it is
+given underneath, because that is the word your examiner will expect.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:27%">Trade</th><th style="width:17%">Class</th><th>Work done</th></tr></thead>
+<tbody>
+<tr><td><b>Supervisor / Head mason</b><br><span class="alt">(Mistry)</span></td><td>Supervisory</td><td>Sets out the work, supervises the gang, checks line and level</td></tr>
+<tr><td><b>Mason — skilled</b><br><span class="alt">(1st class)</span></td><td>Skilled</td><td>Exposed and fair-face masonry, pointing, fine finishing work</td></tr>
+<tr><td><b>Mason — semi-skilled</b><br><span class="alt">(2nd class)</span></td><td>Semi-skilled</td><td>Ordinary masonry, concrete laying, plastering of plain surfaces</td></tr>
+<tr><td><b>Carpenter / Shuttering carpenter</b></td><td>Skilled</td><td>Formwork, centring, shuttering, joinery</td></tr>
+<tr><td><b>Steel fixer / Bar bender</b></td><td>Skilled</td><td>Cutting, bending, placing and tying reinforcement</td></tr>
+<tr><td><b>Welder</b></td><td>Skilled</td><td>Structural steel, pipework, fabrication and site welding</td></tr>
+<tr><td><b>Fitter, plumber, electrician</b></td><td>Skilled</td><td>Services and installation trades</td></tr>
+<tr><td><b>Rigger / Crane operator</b></td><td>Skilled</td><td>Lifting, slinging and setting heavy elements</td></tr>
+<tr><td><b>Charge-hand</b><br><span class="alt">(Mate)</span></td><td>Semi-skilled</td><td>In charge of a gang of unskilled labour, usually one per twenty</td></tr>
+<tr><td><b>Helper — unskilled</b><br><span class="alt">(Beldar)</span></td><td>Unskilled</td><td>Excavation, carrying materials, assisting a tradesman</td></tr>
+<tr><td><b>General labourer</b><br><span class="alt">(Mazdoor)</span></td><td>Unskilled</td><td>General handling, loading, cleaning, mixing</td></tr>
+<tr><td><b>Water carrier</b><br><span class="alt">(Bhisti)</span></td><td>Unskilled</td><td>Carrying and applying water for mixing and curing</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box blue">
+  <span class="t">A note on the words themselves</span>
+  <p>Indian Schedules of Rates and the standard textbooks still use <i>beldar</i>,
+  <i>bhisti</i>, <i>mazdoor</i> and <i>mate</i>, so you must recognise them in an
+  examination and in a DSR or SSR analysis. On an international tender — in the Gulf or
+  anywhere else — write the trade and the skill class instead: <i>mason (skilled)</i>,
+  <i>helper (unskilled)</i>, <i>steel fixer</i>. The analysis is identical; only the vocabulary
+  changes.</p>
+</div>
+
+<h3>8.2 Task work (outturn)</h3>
+
+<p><b>Task work</b>, also called <b>outturn</b>, is the quantity of work an average artisan
+completes in one working day of eight hours. It is the bridge between a quantity of work and a
+number of man-days.</p>
+
+<div class="formula">
+Man-days required = Quantity of work &divide; <b>Task work per day</b><br>
+Labour coefficient = 1 &divide; Task work per day<br><br>
+<i>Example:</i> plastering at 12.5 sqm per mason per day<br>
+&rarr; coefficient = 1 / 12.5 = <b>0.08 mason-days per sqm</b><br>
+&rarr; 60 sqm of plaster needs 60 &times; 0.08 = <b>4.8 mason-days</b>
+</div>
+
+<p>Standard outturn figures, drawn from <b>IS 7272 (Part 1)</b> and long-established Indian
+practice:</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:46%">Item of work</th><th style="width:28%">Task per day</th><th>Per</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Earthwork</td></tr>
+<tr><td>Excavation in ordinary soil</td><td class="num">3.00 cum</td><td>helper</td></tr>
+<tr><td>Excavation in hard or dense soil</td><td class="num">2.00 cum</td><td>helper</td></tr>
+<tr><td>Excavation in soft rock</td><td class="num">1.00 cum</td><td>helper</td></tr>
+<tr><td>Earth filling and ramming in layers</td><td class="num">3.50 cum</td><td>helper</td></tr>
+<tr class="grp"><td colspan="3">Masonry</td></tr>
+<tr><td>Brickwork in foundation and plinth</td><td class="num">1.25 cum</td><td>mason</td></tr>
+<tr><td>Brickwork in superstructure</td><td class="num">1.00 cum</td><td>mason</td></tr>
+<tr><td>Half-brick (115 mm) partition wall</td><td class="num">8.30 sqm</td><td>mason</td></tr>
+<tr><td>Bricks laid, up to 3 m height</td><td class="num">600 numbers</td><td>mason</td></tr>
+<tr><td>Coursed rubble stone masonry</td><td class="num">0.80 cum</td><td>mason</td></tr>
+<tr class="grp"><td colspan="3">Concrete</td></tr>
+<tr><td>Cement concrete, hand mixed and laid</td><td class="num">3.00 cum</td><td>mason + gang</td></tr>
+<tr><td>RCC laying, placing and compacting</td><td class="num">5.00 cum</td><td>mason + gang</td></tr>
+<tr><td>Mortar mixing by hand</td><td class="num">3.00 cum</td><td>labourer</td></tr>
+<tr class="grp"><td colspan="3">Finishes</td></tr>
+<tr><td>Plaster 12 mm, internal wall</td><td class="num">12.50 sqm</td><td>mason</td></tr>
+<tr><td>Plaster, external wall</td><td class="num">16.70 sqm</td><td>mason</td></tr>
+<tr><td>Cement pointing</td><td class="num">10.00 sqm</td><td>mason</td></tr>
+<tr><td>Terrazzo or vitrified tile laying</td><td class="num">8.30 sqm</td><td>mason</td></tr>
+<tr><td>Whitewashing, one coat</td><td class="num">60.00 sqm</td><td>labourer</td></tr>
+<tr><td>Painting on wood or steel, one coat</td><td class="num">25.00 sqm</td><td>painter</td></tr>
+<tr class="grp"><td colspan="3">Formwork and steel</td></tr>
+<tr><td>Slab shuttering</td><td class="num">4.30 sqm</td><td>carpenter</td></tr>
+<tr><td>Beam shuttering</td><td class="num">3.30 sqm</td><td>carpenter</td></tr>
+<tr><td>Column shuttering</td><td class="num">4.00 sqm</td><td>carpenter</td></tr>
+<tr><td>Reinforcement cut, bent and placed</td><td class="num">1.00 quintal</td><td>steel fixer + helper</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>8.3 Factors affecting task work</h3>
+<ul>
+<li><b>Skill and experience</b> of the worker, and whether the gang is settled or newly formed</li>
+<li><b>Nature and complexity</b> of the item — fair-face work is slower than work to be plastered</li>
+<li><b>Working conditions</b> — height, depth, congestion, availability of space to stack material</li>
+<li><b>Weather</b> — heat, rain and short winter days all reduce output</li>
+<li><b>Tools and plant</b> provided, and whether materials arrive at the workface on time</li>
+<li><b>Supervision</b> — a gang without a charge-hand loses an hour a day</li>
+<li><b>Continuity</b> — repetitive work speeds up; stop-start work does not</li>
+</ul>
+
+<!-- ============================================ -->
+<h2 id="sundries"><span class="n">9.</span> Lead, lift, water and sundries</h2>
+
+<h3>9.1 Lead</h3>
+<p><b>Lead</b> is the horizontal distance over which a material or excavated spoil is carried from
+its source to the point of use. Schedules of Rates include a <b>standard lead</b> — commonly
+30 m for excavated earth within the site — in the basic rate. Carriage beyond that is paid as
+<b>extra lead</b>, usually in slabs: the first 50 m, then per 50 m, then per kilometre.</p>
+
+<div class="formula">
+Cost of carriage = Quantity &times; Rate per unit per lead slab &times; Number of slabs
+</div>
+
+<h3>9.2 Lift</h3>
+<p><b>Lift</b> is the vertical distance through which material is raised or spoil is thrown up.
+The first <b>1.5 m</b> is normally included in the basic rate, with an extra payable for each
+additional 1.5 m stage. Deep foundations and basements attract several lifts, and the additional
+cost is significant.</p>
+
+<h3>9.3 Water charges</h3>
+<p>Water for mixing and curing is rarely itemised. It is added as a percentage of the cost of
+materials and labour, conventionally <b>1% to 1.5%</b>. CPWD uses 1%.</p>
+
+<h3>9.4 Sundries and T&amp;P</h3>
+<p>Tools and plant of small value — phawda, ghamela, pickaxe, trowel, line thread, scaffolding
+ties, curing hessian — plus minor consumables, are covered by a lump sum or a percentage,
+commonly <b>1% to 2%</b>. Scaffolding for plaster above ground floor is often taken at 2%.</p>
+
+<!-- ============================================ -->
+<h2 id="overheads"><span class="n">10.</span> Overheads and contractor's profit</h2>
+
+<p>These are added last, as a single percentage on the prime cost.</p>
+
+<h4>Overheads</h4>
+<p><b>General overheads</b> are the cost of being in business at all: head office rent, salaries
+of directors and accounts staff, tender costs, bank charges, insurance, professional fees. Usually
+<b>2.5% to 5%</b> of turnover.</p>
+<p><b>Site overheads</b> are the cost of running the particular site: site office, project
+manager and engineers, watchman, stores, temporary water and electricity, site transport,
+safety equipment, testing. Usually <b>5% to 10%</b>.</p>
+
+<h4>Profit</h4>
+<p>The contractor's return for capital employed and risk carried. Usually <b>10% to 15%</b> on
+building work; lower on large repetitive infrastructure where volume compensates, higher on small,
+scattered or technically risky work.</p>
+
+<div class="box blue">
+  <span class="t">The conventional figure</span>
+  <p>CPWD and most state SSRs add a combined <b>15% for contractor's profit and overheads</b>.
+  Many textbook problems use <b>10%</b>. Either is acceptable in an examination provided you
+  state which you are using. This guide uses 15% throughout.</p>
+</div>
+
+<!-- ============================================ -->
+<h2 id="sor"><span class="n">11.</span> Schedule of Rates: DSR and SSR</h2>
+
+<p>A <b>Schedule of Rates</b> is a published book of analysed rates for standard items, issued by
+a government department and revised periodically. It saves every engineer from analysing every
+item from scratch, and it gives both parties an agreed starting point.</p>
+
+<ul>
+<li><b>DSR</b> — Delhi Schedule of Rates, published by CPWD. The most widely referenced schedule
+in India, and the model most state schedules follow.</li>
+<li><b>State SSR</b> — each State PWD publishes its own Schedule of Rates, district by district,
+because wages and material rates differ across a state. Maharashtra, for example, issues
+district-wise SSRs annually.</li>
+<li><b>Departmental schedules</b> — Railways (USSOR), Military Engineer Services, irrigation
+departments and municipal corporations maintain their own.</li>
+</ul>
+
+<h3>How a Schedule of Rates is used</h3>
+<ol>
+<li>Find the item whose description matches your work <b>exactly</b>. If no item matches, the
+item is <b>non-scheduled</b> and must be analysed afresh.</li>
+<li>Take the coefficients of material and labour from the schedule's analysis.</li>
+<li>Substitute <b>current market rates</b> for the basic rates, because the schedule's basic rates
+go out of date between revisions.</li>
+<li>Apply the cost index or premium notified by the department, if one is in force.</li>
+<li>Recalculate the rate.</li>
+</ol>
+
+<h3>Determining the market rate</h3>
+<p>For materials not in the schedule, or where the schedule is stale, the market rate is
+established by: written quotations from at least three suppliers; rates paid on recent comparable
+work; rates published by a producers' association; and, for minor minerals, the royalty and
+transport actually payable. Always record the source and date of a market rate — you will be
+asked to justify it.</p>
+
+<!-- ============================================ -->
+<h2 id="examples" class="pb"><span class="n">12.</span> Seven fully worked examples</h2>
+
+<p>These are worked at the basic rates below. <b>They are illustrative assumptions, not quoted
+market rates</b> — substitute your own district SSR or local quotations before using any of this
+on real work. The method is what matters; the numbers will change every year.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Material</th><th class="num">Rate assumed</th><th>Labour</th><th class="num">Daily wage assumed</th></tr></thead>
+<tbody>
+<tr><td>Cement, OPC 53 grade, 50 kg bag</td><td class="num">&#8377; 390 / bag</td><td>Supervisor / head mason</td><td class="num">&#8377; 1,100</td></tr>
+<tr><td>Sand, fine</td><td class="num">&#8377; 2,800 / cum</td><td>Mason (skilled)</td><td class="num">&#8377; 900</td></tr>
+<tr><td>Stone aggregate, 20 mm</td><td class="num">&#8377; 1,500 / cum</td><td>Mason (semi-skilled)</td><td class="num">&#8377; 800</td></tr>
+<tr><td>First class modular bricks</td><td class="num">&#8377; 9,000 / 1000</td><td>Carpenter</td><td class="num">&#8377; 900</td></tr>
+<tr><td>TMT bars, Fe500</td><td class="num">&#8377; 62 / kg</td><td>Steel fixer / bar bender</td><td class="num">&#8377; 900</td></tr>
+<tr><td>Binding wire</td><td class="num">&#8377; 85 / kg</td><td>Charge-hand</td><td class="num">&#8377; 700</td></tr>
+<tr><td>Vitrified tiles, 600 &times; 600 mm</td><td class="num">&#8377; 650 / sqm</td><td>Helper (unskilled)</td><td class="num">&#8377; 600</td></tr>
+<tr><td>Concrete mixer, one bag</td><td class="num">&#8377; 1,200 / day</td><td>General labourer</td><td class="num">&#8377; 550</td></tr>
+<tr><td>Needle vibrator</td><td class="num">&#8377; 500 / day</td><td>Water carrier</td><td class="num">&#8377; 550</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- EXAMPLE 1 -->
+<div class="ex">
+<span class="tag">Example 1</span>
+<h3>Earthwork in excavation — per 10 cum</h3>
+<p class="spec"><b>Specification:</b> Earthwork in excavation in foundation trenches in ordinary
+soil, depth up to 1.5 m, including dressing of sides, ramming of bottoms, and disposal of
+surplus spoil within a lead of 30 m and a lift of 1.5 m.<br>
+<b>Basis:</b> 10 cum. &nbsp; <b>Task work:</b> 3.00 cum per helper per day.</p>
+
+<p><b>Man-days:</b> 10 &divide; 3.00 = 3.34 helper-days. Charge-hand at 1 per 20 helpers = 0.17 day.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:40%">Particulars</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate (&#8377;)</th><th class="num">Amount (&#8377;)</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">Labour</td></tr>
+<tr><td>Helper (unskilled)</td><td class="num">3.34</td><td>day</td><td class="num">600.00</td><td class="num">2,004.00</td></tr>
+<tr><td>Charge-hand</td><td class="num">0.17</td><td>day</td><td class="num">700.00</td><td class="num">119.00</td></tr>
+<tr class="sub"><td colspan="4">Total labour</td><td class="num">2,123.00</td></tr>
+<tr><td>Add sundries and T&amp;P at 1%</td><td class="num">—</td><td>—</td><td class="num">1%</td><td class="num">21.23</td></tr>
+<tr class="sub"><td colspan="4">Prime cost for 10 cum</td><td class="num">2,144.23</td></tr>
+<tr><td>Add overheads and contractor's profit</td><td class="num">—</td><td>—</td><td class="num">15%</td><td class="num">321.63</td></tr>
+<tr class="tot"><td colspan="4">Total for 10 cum</td><td class="num">2,465.86</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Rate = 2,465.86 &divide; 10 = &#8377; 246.59, say &#8377; 247 per cum.</b></p>
+<p style="font-size:14.5px;color:var(--muted);margin-bottom:0">Note there is no material and no
+water in this item — a common trap. Earthwork consumes only labour, tools and, where mechanised,
+plant.</p>
+</div>
+
+<!-- EXAMPLE 2 -->
+<div class="ex">
+<span class="tag">Example 2</span>
+<h3>Plain cement concrete 1 : 2 : 4 — per 1 cum</h3>
+<p class="spec"><b>Specification:</b> Providing and laying plain cement concrete 1:2:4 with
+20 mm graded stone aggregate in foundation and plinth, including machine mixing, laying,
+compacting by vibrator and curing.<br>
+<b>Basis:</b> 1 cum. &nbsp; <b>Dry volume factor:</b> 1.54.</p>
+
+<p><b>Material derivation:</b> sum = 7. Cement = (1/7) &times; 1.54 = 0.22 cum = 316.8 kg =
+6.34 bags. Sand = 0.22 &times; 2 = 0.44 cum. Aggregate = 0.22 &times; 4 = 0.88 cum.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:40%">Particulars</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate (&#8377;)</th><th class="num">Amount (&#8377;)</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">Materials</td></tr>
+<tr><td>Cement (6.34 bags + 2% wastage)</td><td class="num">6.47</td><td>bag</td><td class="num">390.00</td><td class="num">2,523.30</td></tr>
+<tr><td>Sand, fine (0.44 cum + 3% wastage)</td><td class="num">0.4532</td><td>cum</td><td class="num">2,800.00</td><td class="num">1,268.96</td></tr>
+<tr><td>Stone aggregate 20 mm (0.88 + 3%)</td><td class="num">0.9064</td><td>cum</td><td class="num">1,500.00</td><td class="num">1,359.60</td></tr>
+<tr class="sub"><td colspan="4">Total materials</td><td class="num">5,151.86</td></tr>
+<tr class="grp"><td colspan="5">Labour</td></tr>
+<tr><td>Mason (skilled)</td><td class="num">0.10</td><td>day</td><td class="num">900.00</td><td class="num">90.00</td></tr>
+<tr><td>Helper (unskilled)</td><td class="num">1.63</td><td>day</td><td class="num">600.00</td><td class="num">978.00</td></tr>
+<tr><td>Water carrier</td><td class="num">0.70</td><td>day</td><td class="num">550.00</td><td class="num">385.00</td></tr>
+<tr class="sub"><td colspan="4">Total labour</td><td class="num">1,453.00</td></tr>
+<tr class="grp"><td colspan="5">Plant and machinery</td></tr>
+<tr><td>Concrete mixer, one bag capacity</td><td class="num">0.07</td><td>day</td><td class="num">1,200.00</td><td class="num">84.00</td></tr>
+<tr><td>Needle vibrator</td><td class="num">0.05</td><td>day</td><td class="num">500.00</td><td class="num">25.00</td></tr>
+<tr class="sub"><td colspan="4">Total plant</td><td class="num">109.00</td></tr>
+<tr class="sub"><td colspan="4">Sub-total</td><td class="num">6,713.86</td></tr>
+<tr><td>Add water charges at 1%</td><td class="num">—</td><td>—</td><td class="num">1%</td><td class="num">67.14</td></tr>
+<tr class="sub"><td colspan="4">Prime cost</td><td class="num">6,781.00</td></tr>
+<tr><td>Add overheads and contractor's profit</td><td class="num">—</td><td>—</td><td class="num">15%</td><td class="num">1,017.15</td></tr>
+<tr class="tot"><td colspan="4">Total for 1 cum</td><td class="num">7,798.15</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Rate = &#8377; 7,798.15, say &#8377; 7,800 per cum.</b></p>
+</div>
+
+<!-- EXAMPLE 3 -->
+<div class="ex">
+<span class="tag">Example 3</span>
+<h3>RCC M20 (1 : 1.5 : 3) in slab and beam — per 1 cum</h3>
+<p class="spec"><b>Specification:</b> Providing and laying reinforced cement concrete M20 with
+20 mm graded stone aggregate in beams, lintels and slabs, including machine mixing, placing,
+compacting and curing. <b>Steel reinforcement and formwork are measured and paid separately</b>
+— see Example 7 for steel.<br>
+<b>Basis:</b> 1 cum. &nbsp; <b>Dry volume factor:</b> 1.54.</p>
+
+<p><b>Material derivation:</b> sum = 5.5. Cement = (1/5.5) &times; 1.54 = 0.28 cum = 403.2 kg =
+8.06 bags. Sand = 0.28 &times; 1.5 = 0.42 cum. Aggregate = 0.28 &times; 3 = 0.84 cum.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:40%">Particulars</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate (&#8377;)</th><th class="num">Amount (&#8377;)</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">Materials</td></tr>
+<tr><td>Cement (8.06 bags + 2% wastage)</td><td class="num">8.23</td><td>bag</td><td class="num">390.00</td><td class="num">3,209.70</td></tr>
+<tr><td>Sand, fine (0.42 cum + 3% wastage)</td><td class="num">0.4326</td><td>cum</td><td class="num">2,800.00</td><td class="num">1,211.28</td></tr>
+<tr><td>Stone aggregate 20 mm (0.84 + 3%)</td><td class="num">0.8652</td><td>cum</td><td class="num">1,500.00</td><td class="num">1,297.80</td></tr>
+<tr class="sub"><td colspan="4">Total materials</td><td class="num">5,718.78</td></tr>
+<tr class="grp"><td colspan="5">Labour</td></tr>
+<tr><td>Mason (skilled)</td><td class="num">0.17</td><td>day</td><td class="num">900.00</td><td class="num">153.00</td></tr>
+<tr><td>Helper (unskilled)</td><td class="num">2.00</td><td>day</td><td class="num">600.00</td><td class="num">1,200.00</td></tr>
+<tr><td>Water carrier</td><td class="num">0.80</td><td>day</td><td class="num">550.00</td><td class="num">440.00</td></tr>
+<tr class="sub"><td colspan="4">Total labour</td><td class="num">1,793.00</td></tr>
+<tr class="grp"><td colspan="5">Plant and machinery</td></tr>
+<tr><td>Concrete mixer, one bag capacity</td><td class="num">0.08</td><td>day</td><td class="num">1,200.00</td><td class="num">96.00</td></tr>
+<tr><td>Needle vibrator</td><td class="num">0.10</td><td>day</td><td class="num">500.00</td><td class="num">50.00</td></tr>
+<tr class="sub"><td colspan="4">Total plant</td><td class="num">146.00</td></tr>
+<tr class="sub"><td colspan="4">Sub-total</td><td class="num">7,657.78</td></tr>
+<tr><td>Add water charges at 1%</td><td class="num">—</td><td>—</td><td class="num">1%</td><td class="num">76.58</td></tr>
+<tr class="sub"><td colspan="4">Prime cost</td><td class="num">7,734.36</td></tr>
+<tr><td>Add overheads and contractor's profit</td><td class="num">—</td><td>—</td><td class="num">15%</td><td class="num">1,160.15</td></tr>
+<tr class="tot"><td colspan="4">Total for 1 cum</td><td class="num">8,894.51</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Rate = &#8377; 8,894.51, say &#8377; 8,895 per cum, excluding steel and formwork.</b></p>
+<p style="font-size:14.5px;color:var(--muted);margin-bottom:0"><b>Columns, beams, lintels and
+slabs</b> use the same materials but different labour: the gang works more slowly in a column
+than in a slab, and formwork differs sharply. Where a syllabus asks for each separately, keep the
+material block identical and vary the labour coefficients and the formwork rate.</p>
+</div>
+
+<!-- EXAMPLE 4 -->
+<div class="ex">
+<span class="tag">Example 4</span>
+<h3>First class brick masonry in CM 1 : 6 — per 1 cum</h3>
+<p class="spec"><b>Specification:</b> First class modular brickwork (190 &times; 90 &times; 90 mm)
+in superstructure in cement mortar 1:6, including racking of joints, scaffolding and curing.<br>
+<b>Basis:</b> 1 cum.</p>
+
+<p><b>Material derivation:</b> 500 bricks per cum. Dry mortar 0.33 cum.
+Cement = 0.33/7 = 0.0471 cum = 1.35 bags. Sand = (6/7) &times; 0.33 = 0.283 cum.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:40%">Particulars</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate (&#8377;)</th><th class="num">Amount (&#8377;)</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">Materials</td></tr>
+<tr><td>First class bricks (500 + 3% breakage)</td><td class="num">515</td><td>no.</td><td class="num">9.00</td><td class="num">4,635.00</td></tr>
+<tr><td>Cement (1.35 bags + 2% wastage)</td><td class="num">1.374</td><td>bag</td><td class="num">390.00</td><td class="num">535.86</td></tr>
+<tr><td>Sand, fine (0.283 cum + 3% wastage)</td><td class="num">0.2914</td><td>cum</td><td class="num">2,800.00</td><td class="num">815.92</td></tr>
+<tr class="sub"><td colspan="4">Total materials</td><td class="num">5,986.78</td></tr>
+<tr class="grp"><td colspan="5">Labour</td></tr>
+<tr><td>Mason (skilled)</td><td class="num">0.90</td><td>day</td><td class="num">900.00</td><td class="num">810.00</td></tr>
+<tr><td>Helper (unskilled)</td><td class="num">1.10</td><td>day</td><td class="num">600.00</td><td class="num">660.00</td></tr>
+<tr><td>Water carrier</td><td class="num">0.20</td><td>day</td><td class="num">550.00</td><td class="num">110.00</td></tr>
+<tr class="sub"><td colspan="4">Total labour</td><td class="num">1,580.00</td></tr>
+<tr class="sub"><td colspan="4">Sub-total</td><td class="num">7,566.78</td></tr>
+<tr><td>Add water charges at 1%</td><td class="num">—</td><td>—</td><td class="num">1%</td><td class="num">75.67</td></tr>
+<tr class="sub"><td colspan="4">Prime cost</td><td class="num">7,642.45</td></tr>
+<tr><td>Add overheads and contractor's profit</td><td class="num">—</td><td>—</td><td class="num">15%</td><td class="num">1,146.37</td></tr>
+<tr class="tot"><td colspan="4">Total for 1 cum</td><td class="num">8,788.81</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Rate = &#8377; 8,788.81, say &#8377; 8,790 per cum.</b></p>
+<p style="font-size:14.5px;color:var(--muted);margin-bottom:0">Brickwork <b>in foundation and
+plinth</b> is faster — task work 1.25 cum per mason per day instead of 1.00 — so the mason
+coefficient falls to about 0.80 and the rate drops. Stone masonry follows the same structure,
+substituting rubble for bricks and a richer mortar.</p>
+</div>
+
+<!-- EXAMPLE 5 -->
+<div class="ex">
+<span class="tag">Example 5</span>
+<h3>12 mm cement plaster in CM 1 : 6 — per 10 sqm</h3>
+<p class="spec"><b>Specification:</b> 12 mm thick cement plaster in cement mortar 1:6 on internal
+brick wall surfaces, finished even and smooth, including scaffolding and curing.<br>
+<b>Basis:</b> 10 sqm.</p>
+
+<p><b>Material derivation:</b> wet mortar = 10 &times; 0.012 = 0.12 cum; dry = 0.12 &times; 1.33 =
+0.1596; add 20% for uneven surface and wastage = 0.1915 cum.
+Cement = 0.1915/7 = 0.78 bag. Sand = (6/7) &times; 0.1915 = 0.164 cum.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:40%">Particulars</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate (&#8377;)</th><th class="num">Amount (&#8377;)</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">Materials</td></tr>
+<tr><td>Cement (wastage included)</td><td class="num">0.7816</td><td>bag</td><td class="num">390.00</td><td class="num">304.82</td></tr>
+<tr><td>Sand, fine (wastage included)</td><td class="num">0.1641</td><td>cum</td><td class="num">2,800.00</td><td class="num">459.48</td></tr>
+<tr class="sub"><td colspan="4">Total materials</td><td class="num">764.30</td></tr>
+<tr class="grp"><td colspan="5">Labour</td></tr>
+<tr><td>Mason, 1st class (12.5 sqm per day)</td><td class="num">0.80</td><td>day</td><td class="num">900.00</td><td class="num">720.00</td></tr>
+<tr><td>Helper (unskilled)</td><td class="num">0.80</td><td>day</td><td class="num">600.00</td><td class="num">480.00</td></tr>
+<tr><td>Water carrier</td><td class="num">0.20</td><td>day</td><td class="num">550.00</td><td class="num">110.00</td></tr>
+<tr class="sub"><td colspan="4">Total labour</td><td class="num">1,310.00</td></tr>
+<tr><td>Add scaffolding, curing and sundries at 2%</td><td class="num">—</td><td>—</td><td class="num">2%</td><td class="num">41.49</td></tr>
+<tr class="sub"><td colspan="4">Sub-total</td><td class="num">2,115.79</td></tr>
+<tr><td>Add water charges at 1%</td><td class="num">—</td><td>—</td><td class="num">1%</td><td class="num">21.16</td></tr>
+<tr class="sub"><td colspan="4">Prime cost</td><td class="num">2,136.95</td></tr>
+<tr><td>Add overheads and contractor's profit</td><td class="num">—</td><td>—</td><td class="num">15%</td><td class="num">320.54</td></tr>
+<tr class="tot"><td colspan="4">Total for 10 sqm</td><td class="num">2,457.49</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Rate = 2,457.49 &divide; 10 = &#8377; 245.75, say &#8377; 246 per sqm.</b></p>
+</div>
+
+<!-- EXAMPLE 6 -->
+<div class="ex">
+<span class="tag">Example 6</span>
+<h3>Vitrified tile flooring 600 &times; 600 mm — per 1 sqm</h3>
+<p class="spec"><b>Specification:</b> Providing and laying 600 &times; 600 mm vitrified tiles of
+approved shade on a 20 mm thick cement mortar 1:4 bed, jointed with neat cement slurry,
+including cleaning and curing.<br>
+<b>Basis:</b> 1 sqm.</p>
+
+<p><b>Material derivation:</b> bed mortar = 1 &times; 0.02 = 0.02 cum wet; &times; 1.33 for dry;
++10% wastage = 0.0293 cum. Cement = 0.0293/5 = 0.167 bag. Sand = (4/5) &times; 0.0293 = 0.023 cum.</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:40%">Particulars</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate (&#8377;)</th><th class="num">Amount (&#8377;)</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">Materials</td></tr>
+<tr><td>Vitrified tiles (1 sqm + 5% cutting wastage)</td><td class="num">1.05</td><td>sqm</td><td class="num">650.00</td><td class="num">682.50</td></tr>
+<tr><td>Cement for mortar bed</td><td class="num">0.1672</td><td>bag</td><td class="num">390.00</td><td class="num">65.21</td></tr>
+<tr><td>Sand for mortar bed</td><td class="num">0.0234</td><td>cum</td><td class="num">2,800.00</td><td class="num">65.52</td></tr>
+<tr><td>Cement for joint slurry</td><td class="num">0.05</td><td>bag</td><td class="num">390.00</td><td class="num">19.50</td></tr>
+<tr class="sub"><td colspan="4">Total materials</td><td class="num">832.73</td></tr>
+<tr class="grp"><td colspan="5">Labour</td></tr>
+<tr><td>Mason, 1st class (8.3 sqm per day)</td><td class="num">0.12</td><td>day</td><td class="num">900.00</td><td class="num">108.00</td></tr>
+<tr><td>Helper (unskilled)</td><td class="num">0.15</td><td>day</td><td class="num">600.00</td><td class="num">90.00</td></tr>
+<tr><td>Water carrier</td><td class="num">0.03</td><td>day</td><td class="num">550.00</td><td class="num">16.50</td></tr>
+<tr class="sub"><td colspan="4">Total labour</td><td class="num">214.50</td></tr>
+<tr class="sub"><td colspan="4">Sub-total</td><td class="num">1,047.23</td></tr>
+<tr><td>Add water charges at 1%</td><td class="num">—</td><td>—</td><td class="num">1%</td><td class="num">10.47</td></tr>
+<tr class="sub"><td colspan="4">Prime cost</td><td class="num">1,057.70</td></tr>
+<tr><td>Add overheads and contractor's profit</td><td class="num">—</td><td>—</td><td class="num">15%</td><td class="num">158.66</td></tr>
+<tr class="tot"><td colspan="4">Total for 1 sqm</td><td class="num">1,216.36</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Rate = &#8377; 1,216.36, say &#8377; 1,216 per sqm.</b></p>
+</div>
+
+<!-- EXAMPLE 7 -->
+<div class="ex">
+<span class="tag">Example 7</span>
+<h3>TMT steel reinforcement Fe500 — per 1 tonne</h3>
+<p class="spec"><b>Specification:</b> Supplying, cutting, bending, placing in position and binding
+TMT reinforcement bars of grade Fe500 for RCC work, including cover blocks and chairs, complete.<br>
+<b>Basis:</b> 1 tonne (1000 kg).</p>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:40%">Particulars</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate (&#8377;)</th><th class="num">Amount (&#8377;)</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">Materials</td></tr>
+<tr><td>TMT bars Fe500 (1000 kg + 3% laps and wastage)</td><td class="num">1,030</td><td>kg</td><td class="num">62.00</td><td class="num">63,860.00</td></tr>
+<tr><td>Binding wire</td><td class="num">9</td><td>kg</td><td class="num">85.00</td><td class="num">765.00</td></tr>
+<tr class="sub"><td colspan="4">Total materials</td><td class="num">64,625.00</td></tr>
+<tr class="grp"><td colspan="5">Labour</td></tr>
+<tr><td>Bar bender (1 quintal per day)</td><td class="num">9.00</td><td>day</td><td class="num">900.00</td><td class="num">8,100.00</td></tr>
+<tr><td>Helper (unskilled)</td><td class="num">9.00</td><td>day</td><td class="num">600.00</td><td class="num">5,400.00</td></tr>
+<tr class="sub"><td colspan="4">Total labour</td><td class="num">13,500.00</td></tr>
+<tr><td>Add cover blocks, chairs and T&amp;P at 0.5%</td><td class="num">—</td><td>—</td><td class="num">0.5%</td><td class="num">390.62</td></tr>
+<tr class="sub"><td colspan="4">Prime cost</td><td class="num">78,515.62</td></tr>
+<tr><td>Add overheads and contractor's profit</td><td class="num">—</td><td>—</td><td class="num">15%</td><td class="num">11,777.34</td></tr>
+<tr class="tot"><td colspan="4">Total for 1 tonne</td><td class="num">90,292.97</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Rate = &#8377; 90,292.97 per tonne, say &#8377; 90.29 per kg.</b></p>
+</div>
+
+<h3>Summary of the seven rates</h3>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Item</th><th>Unit</th><th class="num">Rate (&#8377;)</th></tr></thead>
+<tbody>
+<tr><td>Earthwork in excavation, ordinary soil</td><td>cum</td><td class="num">246.59</td></tr>
+<tr><td>PCC 1:2:4 in foundation</td><td>cum</td><td class="num">7,798.15</td></tr>
+<tr><td>RCC M20 in slab and beam (concrete only)</td><td>cum</td><td class="num">8,894.51</td></tr>
+<tr><td>First class brick masonry in CM 1:6</td><td>cum</td><td class="num">8,788.81</td></tr>
+<tr><td>12 mm cement plaster in CM 1:6</td><td>sqm</td><td class="num">245.75</td></tr>
+<tr><td>Vitrified tile flooring 600 &times; 600 mm</td><td>sqm</td><td class="num">1,216.36</td></tr>
+<tr><td>TMT steel reinforcement Fe500</td><td>tonne</td><td class="num">90,292.97</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================ -->
+<h2 id="practice" class="pb"><span class="n">13.</span> Practice problems</h2>
+
+<p>Work each one on paper before opening the answer. Use the same basic rates as the examples.</p>
+
+<div class="q">
+<p class="ql">Problem 1</p>
+<p>Calculate the quantity of cement, sand and coarse aggregate required for <b>10 cum of
+M15 (1:2:4) concrete</b>, using a dry volume factor of 1.54. Give cement in bags.</p>
+<details class="ans"><summary>Show answer</summary>
+<p>Sum = 7. Cement = (1/7) &times; 1.54 &times; 10 = <b>2.20 cum</b> = 2.20 &times; 1440 =
+3,168 kg = <b>63.36 bags</b>. Sand = 2.20 &times; 2 = <b>4.40 cum</b>.
+Coarse aggregate = 2.20 &times; 4 = <b>8.80 cum</b>.</p>
+</details>
+</div>
+
+<div class="q">
+<p class="ql">Problem 2</p>
+<p>A wall of <b>25 cum of first class brickwork in CM 1:6</b> is to be built in superstructure.
+Find the number of bricks, bags of cement and cubic metres of sand required, ignoring wastage.</p>
+<details class="ans"><summary>Show answer</summary>
+<p>Bricks = 25 &times; 500 = <b>12,500 numbers</b>. Dry mortar = 25 &times; 0.33 = 8.25 cum.
+Cement = 8.25 / 7 = 1.1786 cum = 1.1786 / 0.035 = <b>33.67 bags</b>.
+Sand = (6/7) &times; 8.25 = <b>7.07 cum</b>.</p>
+</details>
+</div>
+
+<div class="q">
+<p class="ql">Problem 3</p>
+<p>How many <b>mason-days</b> are needed to plaster <b>340 sqm</b> of internal wall 12 mm thick,
+if the outturn is 12.5 sqm per mason per day? If one mason costs &#8377; 900 per day, what is the
+labour cost of the masons alone?</p>
+<details class="ans"><summary>Show answer</summary>
+<p>Coefficient = 1 / 12.5 = 0.08 mason-days per sqm. Mason-days = 340 &times; 0.08 =
+<b>27.2 days</b>. Cost = 27.2 &times; 900 = <b>&#8377; 24,480</b>.</p>
+</details>
+</div>
+
+<div class="q">
+<p class="ql">Problem 4</p>
+<p>The prime cost of an item works out to &#8377; 4,260 per cum before water charges. Water is
+taken at 1% and overheads and profit at 15%. What is the final rate?</p>
+<details class="ans"><summary>Show answer</summary>
+<p>Water = 4,260 &times; 0.01 = &#8377; 42.60. Total = &#8377; 4,302.60.
+Overheads and profit = 4,302.60 &times; 0.15 = &#8377; 645.39.
+Final rate = <b>&#8377; 4,947.99, say &#8377; 4,948 per cum</b>.
+Note the 15% is applied <i>after</i> water, not before — a common slip.</p>
+</details>
+</div>
+
+<div class="q">
+<p class="ql">Problem 5</p>
+<p>An excavation of <b>180 cum</b> is to be done in hard soil where the outturn is 2.00 cum per
+helper per day. The work must finish in <b>6 days</b>. How many helpers must be deployed each day?</p>
+<details class="ans"><summary>Show answer</summary>
+<p>Total helper-days = 180 / 2.00 = 90. Helpers per day = 90 / 6 = <b>15 helpers</b>,
+plus one charge-hand (1 per 20 helpers, so 1 charge-hand is sufficient).</p>
+</details>
+</div>
+
+<div class="q">
+<p class="ql">Problem 6</p>
+<p>Cement rises from &#8377; 390 to &#8377; 430 per bag. By how much does the rate of 1 cum of
+RCC M20 in Example 3 increase, if everything else is unchanged? Remember that overheads and
+profit apply to the increase too.</p>
+<details class="ans"><summary>Show answer</summary>
+<p>Cement quantity = 8.23 bags. Increase in material cost = 8.23 &times; 40 = &#8377; 329.20.
+With water at 1%: 329.20 &times; 1.01 = &#8377; 332.49.
+With overheads and profit at 15%: 332.49 &times; 1.15 = <b>&#8377; 382.36</b>.
+The new rate is 8,894.51 + 382.36 = <b>&#8377; 9,276.87 per cum</b>.</p>
+</details>
+</div>
+
+<div class="box green">
+  <span class="t">Check your working against software</span>
+  <p>Once you have done these on paper, build the same items in Civil RA and compare.
+  If your figure and the software's figure differ, one of you has made an arithmetic
+  slip — and finding which is the most useful hour you will spend on this subject.
+  <a href="#software">Section 15</a> explains how.</p>
+</div>
+
+<!-- ============================================ -->
+<h2 id="mistakes"><span class="n">14.</span> Mistakes that cost marks</h2>
+
+<ol>
+<li><b>Forgetting the dry volume factor.</b> Using 1 cum of dry ingredients to make 1 cum of
+concrete understates cement by about a third. It is the single most common error.</li>
+<li><b>Not declaring your assumptions.</b> Write the factor, the wastage percentages and the
+basic rates at the top of the answer. Examiners award marks for method.</li>
+<li><b>Applying overheads before water charges.</b> Water is part of the prime cost; overheads
+and profit come last, on everything.</li>
+<li><b>Mixing units within one analysis.</b> Cement in bags and sand in cubic metres is fine —
+but do not price a bag rate against a tonne quantity.</li>
+<li><b>Measuring a half-brick wall in cubic metres.</b> 115 mm partitions are square metres.</li>
+<li><b>Putting steel and formwork inside the RCC rate</b> when the item description says they are
+separate. Read the description.</li>
+<li><b>Using 500 bricks per cum for traditional bricks.</b> That figure is for modular bricks.
+Traditional 230 &times; 115 &times; 75 mm gives about 414.</li>
+<li><b>Dropping the water carrier.</b> Water carriage is labour, and most items need it.</li>
+<li><b>Rounding too early.</b> Carry two decimals through the analysis and round only the final
+rate.</li>
+<li><b>Ignoring lead and lift</b> when the item exceeds the standard distance included in the
+Schedule of Rates.</li>
+</ol>
+
+<!-- ============================================ -->
+<h2 id="software" class="pb"><span class="n">15.</span> Practising it in Civil RA</h2>
+
+<p>Everything in this guide was done with a calculator, because that is how you learn it and
+how you will be examined on it. On a real tender nobody works that way — a building has four
+hundred items, each needing the arithmetic you have just done seven times.</p>
+
+<p><b>Civil RA</b> is rate analysis software written by the author of this guide, out of
+32 years of preparing tenders in India and Oman. It follows exactly the structure you have just
+learned, which means you can take any example from this guide and rebuild it on screen in a few
+minutes — then change one basic rate and watch every item that uses it update.</p>
+
+<h3>15.1 The guide, mapped to the software</h3>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:48%">What you did on paper</th><th>Where it is in Civil RA</th></tr></thead>
+<tbody>
+<tr><td>Chose the item and decided its unit (Section 5)</td><td>Add a BOQ item: description, unit, quantity — or import the whole BOQ from Excel</td></tr>
+<tr><td>Looked up basic rates of cement, sand, mason (Section 12)</td><td>Resource library: Material, Labour, Plant, Fuel and Subcontract rates, entered once and reused</td></tr>
+<tr><td>Derived material quantities from the dry volume factor (Section 6)</td><td>Enter the coefficient per unit against each material resource</td></tr>
+<tr><td>Converted task work into man-days (Section 8)</td><td>Enter the labour coefficient in days per unit</td></tr>
+<tr><td>Added water charges and sundries (Section 9)</td><td>Sundries and water rows, entered as a percentage</td></tr>
+<tr><td>Added overheads and contractor's profit (Section 10)</td><td>Overhead % and Profit % fields — the software shows the Quoted Rate</td></tr>
+<tr><td>Wrote the analysis out neatly for submission</td><td>Export the rate analysis and the priced BOQ to Excel, with live formulas intact</td></tr>
+<tr><td>Would have rewritten it all for the next project</td><td>Copy the analysis from any previous project and adjust</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>15.2 Build Example 3 yourself</h3>
+
+<p>Take RCC M20 from Section 12 and reproduce it. It should take about five minutes.</p>
+
+<ol>
+<li>Create a project and set the currency and number format.</li>
+<li>In the resource library, add <b>Cement</b> at &#8377; 390 per bag, <b>Sand</b> at &#8377; 2,800
+per cum, <b>Aggregate 20 mm</b> at &#8377; 1,500 per cum, <b>Mason 1st class</b> at &#8377; 900 per
+day, <b>Helper (unskilled)</b> at &#8377; 600, <b>Water carrier</b> at &#8377; 550, <b>Mixer</b> at &#8377; 1,200 and
+<b>Vibrator</b> at &#8377; 500.</li>
+<li>Add a BOQ item: <i>RCC M20 (1:1.5:3) in slab and beam</i>, unit cum.</li>
+<li>Against it, enter the coefficients: cement 8.23, sand 0.4326, aggregate 0.8652, mason 0.17,
+helper 2.00, water carrier 0.80, mixer 0.08, vibrator 0.10.</li>
+<li>Set water at 1% and overheads and profit at 15%.</li>
+<li>Read the Quoted Rate. It should be <b>&#8377; 8,894.51</b>, the same figure you calculated
+by hand.</li>
+<li>Now change cement to &#8377; 430 and look again — that is Practice Problem 6, answered
+instantly.</li>
+</ol>
+
+<div class="box green">
+  <span class="t">Why this matters more than it looks</span>
+  <p>Step 7 is the whole argument for doing rate analysis in software. On paper, a change in the
+  price of cement means redoing every item that contains cement. In an estimating office during
+  the last week before a tender closes, that is where mistakes are made and money is lost.</p>
+</div>
+
+<h3>15.3 How a student gets it</h3>
+
+<p>There is a <b>Student edition</b> of Civil RA, and it costs nothing. It is given to everyone
+who attends the live rate analysis workshop, held online every <b>Sunday, 12 to 1 PM IST</b>.
+The session is one hour: bring one item from a real tender or from this guide, and we build its
+rate analysis together on screen. Ask anything — the author answers every question himself.</p>
+
+<p>The Student edition allows 3 projects with up to 100 BOQ items each, which is more than
+enough for a semester's assignments and a final year project. It needs no activation key, has
+no time limit, and runs offline in Chrome or Edge with nothing to install — your work stays on
+your own computer.</p>
+
+<div class="cta">
+  <h2>Come to a Sunday workshop</h2>
+  <p>One hour, online, every Sunday 12 to 1 PM IST. We build a rate analysis together from a
+  real tender item. Everyone who attends is sent the <b>Civil RA Student edition</b> afterwards,
+  at no cost, so you can practise everything in this guide.</p>
+  <a class="b" href="/webinar.html">Register for Sunday</a>
+  <a class="g" href="/civilra/">What Civil RA does</a>
+</div>
+
+<p style="font-size:14.5px;color:var(--muted)">Working estimators who need more than three
+projects, overhead and profit on every item, rate comparison against past projects and Excel
+export with live formulas will want the Pro edition — a one-time licence, details on the
+<a href="/civilra/#pricing">Civil RA page</a>.</p>
+
+<!-- ============================================ -->
+<h2 id="glossary"><span class="n">16.</span> Glossary</h2>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th style="width:26%">Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><b>Abstract estimate</b></td><td>Summary sheet bringing together quantity, rate and amount for every item</td></tr>
+<tr><td><b>Basic rate</b></td><td>Rate of a material or a labour category at site, before it enters an item analysis</td></tr>
+<tr><td><b>Beldar</b></td><td>Indian term for an unskilled helper</td></tr>
+<tr><td><b>Bhisti</b></td><td>Indian term for a water carrier, who supplies water for mixing and curing</td></tr>
+<tr><td><b>BOQ</b></td><td>Bill of Quantities: the priced schedule of items forming part of a tender</td></tr>
+<tr><td><b>Contingency</b></td><td>Allowance, usually 3% to 5%, for unforeseen work</td></tr>
+<tr><td><b>Dry volume factor</b></td><td>Multiplier converting finished wet volume to loose dry ingredient volume</td></tr>
+<tr><td><b>DSR</b></td><td>Delhi Schedule of Rates, published by CPWD</td></tr>
+<tr><td><b>Lead</b></td><td>Horizontal distance over which material or spoil is carried</td></tr>
+<tr><td><b>Lift</b></td><td>Vertical height through which material is raised or spoil thrown</td></tr>
+<tr><td><b>Nominal mix</b></td><td>Concrete proportioned by volume (1:2:4 and so on), permitted up to M20</td></tr>
+<tr><td><b>Outturn / task work</b></td><td>Quantity of work an average artisan completes in one eight-hour day</td></tr>
+<tr><td><b>Mazdoor</b></td><td>Indian term for a general unskilled labourer</td></tr>
+<tr><td><b>Prime cost</b></td><td>Cost of material, labour, plant, water and sundries, before overheads and profit</td></tr>
+<tr><td><b>Provisional sum</b></td><td>Amount included for work not yet defined at the time of tendering</td></tr>
+<tr><td><b>Quoted rate</b></td><td>The final rate a contractor enters in the tender, after overheads and profit</td></tr>
+<tr><td><b>SSR</b></td><td>Schedule of Rates issued by a State PWD, usually district-wise</td></tr>
+<tr><td><b>Sundries</b></td><td>Small tools, consumables and minor items covered by a percentage or lump sum</td></tr>
+<tr><td><b>T&amp;P</b></td><td>Tools and plant</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================ -->
+<h2 id="references"><span class="n">17.</span> IS codes and reference books</h2>
+
+<h3>Indian Standards</h3>
+<ul class="refs">
+<li><b>IS 1200</b> — Method of Measurement of Building and Civil Engineering Works (in parts).
+Decides the unit and what is included in it.</li>
+<li><b>IS 7272 (Part 1)</b> — Recommendations for Labour Output Constants for Building Work.
+The source of standard task work figures.</li>
+<li><b>IS 456</b> — Plain and Reinforced Concrete, Code of Practice. Nominal mixes, grades,
+cover, durability.</li>
+<li><b>IS 1077</b> — Common Burnt Clay Building Bricks, Specification. Modular brick dimensions.</li>
+<li><b>IS 2212</b> — Code of Practice for Brickwork.</li>
+<li><b>IS 1542</b> — Sand for Plaster, Specification.</li>
+<li><b>IS 1661</b> — Code of Practice for Application of Cement and Cement-Lime Plaster Finishes.</li>
+</ul>
+
+<h3>Standard textbooks</h3>
+<ul class="refs">
+<li><b>B. N. Dutta</b> — <i>Estimating and Costing in Civil Engineering: Theory and Practice</i>.
+The most widely prescribed text in Indian universities.</li>
+<li><b>S. C. Rangwala</b> — <i>Estimating, Costing and Valuation</i>, Charotar Publishing House.</li>
+<li><b>D. D. Kohli and R. C. Kohli</b> — <i>A Textbook of Estimating and Costing (Civil)</i>,
+S. Chand.</li>
+<li><b>M. Chakraborti</b> — <i>Estimating, Costing, Specification and Valuation in Civil
+Engineering</i>.</li>
+<li><b>G. S. Birdie</b> — <i>Textbook of Estimating and Costing</i>, Dhanpat Rai and Sons.</li>
+</ul>
+
+<h3>Schedules of Rates</h3>
+<ul class="refs">
+<li><b>CPWD Delhi Schedule of Rates (DSR)</b> and the companion <i>CPWD Analysis of Rates</i>.</li>
+<li><b>Your own State PWD Schedule of Rates</b>, for the district in which the work falls. This is
+the document that will actually govern your tender — obtain the current year's edition.</li>
+</ul>
+
+<p class="updated">Last reviewed: December 2026 &middot; Written by Er. Shripad Khaparde,
+B.E. (Civil), MBA &middot; 32+ years in estimation and tendering, India and Oman</p>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Er. Shripad Khaparde</b> · B.E. (Civil), MBA · IIT Kharagpur certification<br>
+    Developer of <a href="/civilra/">Civil RA rate analysis software</a> ·
+    Email <a href="mailto:nashikoffice01@gmail.com">nashikoffice01@gmail.com</a><br>
+    <span class="noprint"><a href="/">Home</a> · <a href="/civilra/">Civil RA</a> ·
+    <a href="/civilra/support.html">Support</a> · <a href="/civilra/privacy.html">Privacy</a><br></span>
+    This guide may be printed and shared freely for study. © <span id="y">2026</span> Shripad Khaparde.
+  </div>
+</footer>
+<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
+</body>
+</html>
