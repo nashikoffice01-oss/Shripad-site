@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WS6N9H39"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Try Civil RA – Live Rate Analysis Preview for Estimators</title>
+<meta name="description" content="Work a real rate analysis in the Civil RA interface. RCC M20 in slab and beam. Switch between consumption and productivity, change rates, watch the item rate move. Nothing to install.">
+<link rel="canonical" href="https://www.shripadkhaparde.in/civilra/try.html">
+<style>
+:root{
+  --navy:#0f2a44; --navy2:#173b5f; --navy3:#16324c;
+  --orange:#f28c28; --orange-d:#d9741a;
+  --ink:#1d2733; --muted:#5b6775; --line:#e3e8ee; --bg:#f6f8fb;
+  --white:#fff; --green:#1f9d55; --red:#c0392b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+     background:var(--bg);font-size:13px;line-height:1.45;-webkit-text-size-adjust:100%}
+a{color:var(--orange-d)}
+
+.app{display:flex;min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.side{flex:0 0 186px;background:var(--navy);color:#c9d6e2;display:flex;flex-direction:column}
+.side .logo{padding:16px 16px 14px;border-bottom:1px solid #1d3c5c}
+.side .logo b{display:block;color:#fff;font-size:16px;letter-spacing:.2px}
+.side .logo b i{color:var(--orange);font-style:normal}
+.side .logo span{display:block;font-size:9.5px;letter-spacing:.9px;color:#7f94a8;margin-top:3px}
+.nav{padding:10px 0;flex:1}
+.nav a{display:flex;gap:9px;align-items:center;padding:8px 16px;color:#c9d6e2;
+  text-decoration:none;font-size:12.5px}
+.nav a .no{color:#5c7governance}
+.nav a .no{color:#5c7a96;font-size:10.5px;font-weight:700;min-width:15px}
+.nav a.on{background:var(--navy3);color:var(--orange);font-weight:700}
+.nav a.on .no{color:var(--orange)}
+.nav a.lk{cursor:not-allowed;opacity:.55}
+.nav a.lk:after{content:"🔒";margin-left:auto;font-size:10px;opacity:.7}
+.side-foot{padding:14px 16px;border-top:1px solid #1d3c5c;font-size:10.5px;color:#7f94a8;line-height:1.6}
+.side-foot .bd{color:#9db1c4;letter-spacing:.3px}
+.side-foot .ed{margin-top:10px;color:#fff;font-weight:700;font-size:11px;letter-spacing:.6px}
+.side-foot .pv{display:inline-block;background:var(--orange);color:#fff;font-weight:700;
+  padding:2px 7px;border-radius:4px;font-size:9.5px;letter-spacing:.6px;margin-top:4px}
+
+/* ---------- main ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.bar{background:#fff;border-bottom:1px solid var(--line);padding:9px 16px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sel{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;
+  font-size:12.5px;color:var(--navy);background:#fff;min-width:250px;max-width:100%}
+.gbtn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 11px;
+  font:inherit;font-size:12px;color:var(--muted);cursor:not-allowed;white-space:nowrap}
+.stats{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.stat{text-align:right}
+.stat b{display:block;font-size:14px;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{display:block;font-size:9px;letter-spacing:.8px;color:var(--muted);margin-top:1px}
+
+.body{padding:16px;flex:1}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ph h2{font-size:15px;color:var(--navy)}
+.adds{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.add{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;
+  font:inherit;font-size:11.5px;color:var(--muted);cursor:not-allowed;white-space:nowrap}
+.add:after{content:" 🔒";font-size:9px}
+
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1020px}
+th{background:#fafcfe;color:var(--muted);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;
+  text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-weight:700;white-space:nowrap}
+th.r{text-align:right}
+td{padding:7px 10px;border-bottom:1px solid #f0f3f7;vertical-align:middle}
+td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.pill{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.7px;
+  padding:3px 7px;border-radius:4px;white-space:nowrap}
+.pill.MATERIAL{background:#e8eef5;color:#3d5a7a}
+.pill.LABOUR{background:#dceaf8;color:#1f5f9e}
+.pill.MACHINERY{background:#e8e5f2;color:#5b4f8a}
+.pill.FUEL{background:#fdeedd;color:#c4701a}
+
+.res{border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:#fff;
+  font-size:12.5px;color:var(--ink);min-width:230px}
+.res u{color:var(--muted);text-decoration:none;font-size:11px}
+
+select.mode{border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit;
+  font-size:11.5px;color:var(--ink);background:#fff;cursor:pointer;max-width:112px}
+input.v,input.ov{border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;
+  font-size:12.5px;text-align:right;color:var(--navy);font-weight:700;width:78px;
+  font-variant-numeric:tabular-nums;background:#fff;-moz-appearance:textfield}
+input.ov{color:var(--orange-d)}
+input.v:focus,input.ov:focus{outline:none;border-color:var(--orange);
+  box-shadow:0 0 0 3px rgba(242,140,40,.15)}
+input.v.t,input.ov.t{background:#fffaf4;border-color:var(--orange)}
+.std{font-size:9.5px;color:#9aa7b4;text-align:right;margin-top:2px;white-space:nowrap}
+.std.ch{color:var(--orange-d);font-weight:700}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input.rm{border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;
+  font-size:11.5px;color:var(--ink);width:100%;min-width:150px;background:#fff}
+input.rm::placeholder{color:#9aa7b4}
+.del{border:1px solid var(--line);background:#fff;color:var(--red);border-radius:6px;
+  width:26px;height:26px;font-size:13px;line-height:1;cursor:not-allowed;opacity:.5}
+
+/* linked machine sub-row */
+tr.lnk td{background:#fafcfe;padding:10px 14px}
+.lnkbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.lnkbox b{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.lnkbox select,.lnkbox input{border:1px solid var(--line);border-radius:6px;padding:5px 8px;
+  font:inherit;font-size:12px;background:#fff;color:var(--navy);font-weight:700}
+.lnkbox input{width:66px;text-align:right}
+.lnkbox .calc{color:var(--navy);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* totals */
+.mixchk{border-top:1px solid var(--line);padding:10px 16px;font-size:12.5px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mixchk.ok{background:#eef8f2;color:#16703c}
+.mixchk.warn{background:#fff4ea;color:var(--orange-d)}
+.mixchk b{font-variant-numeric:tabular-nums}
+.mixchk .tag{font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;font-weight:700;
+  padding:3px 8px;border-radius:4px;background:rgba(0,0,0,.07)}
+.tot{border-top:1px solid var(--line);background:#fafcfe}
+.tot table{min-width:0}
+.tot td{border:none;padding:5px 16px;font-size:12.5px}
+.tot td.k{color:var(--muted)}
+.tot td.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);white-space:nowrap}
+.tot tr.hl td{color:var(--navy);font-weight:700}
+.grand{background:var(--navy);display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:15px 16px;flex-wrap:wrap}
+.grand .lbl{color:#9db1c4;font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;font-weight:700}
+.grand .big{color:#fff;font-size:clamp(21px,3.3vw,28px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.grand .per{color:#c9d6e2;font-size:12.5px;margin-top:2px}
+.grand .per b{color:var(--orange);font-size:15px}
+.delta{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;
+  background:var(--navy3);color:#c9d6e2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.delta.up{background:#3a1f1f;color:#ff9a93}
+.delta.down{background:#143a28;color:#7ee2a8}
+.rst{background:none;border:1px solid #2a4a66;color:#c9d6e2;font:inherit;font-size:12px;
+  padding:7px 12px;border-radius:7px;cursor:pointer}
+.rst:hover{background:var(--navy3);color:#fff}
+
+/* teaching strip */
+.teach{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 0}
+.tc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tc b{display:block;color:var(--navy);font-size:13px;margin-bottom:3px}
+.tc code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px;
+  font-size:11.5px;color:var(--orange-d);font-weight:700;display:inline-block;margin:4px 0 4px}
+.tc p{font-size:12px;color:var(--muted)}
+
+/* doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 0}
+.door{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column}
+.door.hi{border:2px solid var(--orange)}
+.door .k{font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.door .p{font-size:26px;font-weight:800;color:var(--navy);margin:4px 0 2px}
+.door .p small{font-size:12px;font-weight:600;color:var(--muted)}
+.door h3{font-size:14px;color:var(--navy);margin:5px 0 7px}
+.door ul{list-style:none;margin:0 0 15px;flex:1}
+.door li{font-size:12.5px;color:var(--muted);padding:3px 0 3px 19px;position:relative}
+.door li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:14px;
+  padding:11px 16px;border-radius:8px;background:var(--navy);color:#fff}
+.btn:hover{background:var(--navy2)}
+.btn.o{background:var(--orange)}
+.btn.o:hover{background:var(--orange-d)}
+
+.disc{font-size:11.5px;color:var(--muted);margin:14px 0 0;padding:12px 14px;background:#fff;
+  border:1px solid var(--line);border-radius:10px}
+.disc b{color:var(--ink)}
+
+@media(max-width:900px){
+  .teach,.doors{grid-template-columns:1fr}
+  .app{flex-direction:column}
+  .side{flex:0 0 auto}
+  .nav{display:flex;overflow-x:auto;padding:0}
+  .nav a{white-space:nowrap;padding:10px 13px}
+  .nav a.lk:after{content:"🔒";margin-left:5px}
+  .side-foot{display:none}
+  .stats{width:100%;margin-left:0;justify-content:space-between;gap:12px}
+  .stat b{font-size:12.5px}
+  .body{padding:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="side">
+    <div class="logo">
+      <b>Civil <i>RA</i></b>
+      <span>BOQ &amp; RESOURCE COSTING</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="lk" onclick="return false"><i class="no">01</i> Projects</a>
+      <a href="#" class="lk" onclick="return false"><i class="no">02</i> BOQ Items</a>
+      <a href="#" class="on"><i class="no">03</i> Rate Analysis</a>
+      <a href="#" class="lk" onclick="return false"><i class="no">04</i> Resource Rates</a>
+      <a href="#" class="lk" onclick="return false"><i class="no">05</i> Budget Summary</a>
+      <a href="#" class="lk" onclick="return false"><i class="no">06</i> Rate Comparison</a>
+      <a href="#" class="lk" onclick="return false"><i class="no">07</i> Productivity Norms</a>
+    </nav>
+    <div class="side-foot">
+      <div class="bd">PREVIEW BUILD</div>
+      © 2026 Er. Shripad Khaparde<br>
+      One item only. Nothing is saved.
+      <div class="ed">EDITION</div>
+      <span class="pv">PREVIEW</span>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <div class="bar">
+      <select class="sel" disabled>
+        <option>Demo Project — RCC M20 in slab and beam</option>
+      </select>
+      <button class="gbtn" type="button" disabled>⚙ Settings</button>
+      <button class="gbtn" type="button" disabled>+ New</button>
+      <div class="stats">
+        <div class="stat"><b>1/1</b><span>SELECTED</span></div>
+        <div class="stat"><b>1/1</b><span>ANALYZED</span></div>
+        <div class="stat"><b id="sBoq">₹90,497.50</b><span>BOQ TOTAL</span></div>
+        <div class="stat"><b id="sComp">₹90,497.50</b><span>COMPUTED TOTAL</span></div>
+      </div>
+    </div>
+
+    <div class="body">
+
+      <div class="panel">
+        <div class="ph">
+          <h2>Resource build-up</h2>
+          <div class="adds">
+            <button class="add" type="button" disabled>+ Material</button>
+            <button class="add" type="button" disabled>+ Labour</button>
+            <button class="add" type="button" disabled>+ Machinery</button>
+            <button class="add" type="button" disabled>+ Fuel</button>
+          </div>
+        </div>
+
+        <div style="padding:11px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)">
+          <b style="color:var(--navy)">BOQ item:</b>
+          Providing and laying reinforced cement concrete M20 (1 : 1.5 : 3) with 20 mm graded
+          stone aggregate in beams, lintels and slabs, including machine mixing, placing, compacting
+          and curing. &nbsp;·&nbsp; <b style="color:var(--navy)">Qty 10.00 Cum</b>
+          &nbsp;·&nbsp; Steel and formwork measured separately.
+          &nbsp;·&nbsp; Mix 1 : 1.50 : 3.00 by volume, cement 380 kg/cum.
+        </div>
+
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th><th>Resource</th><th>Mode</th><th class="r">Value</th>
+                <th class="r">Rate (₹)</th><th class="r">Res. qty</th><th class="r">Amount (₹)</th>
+                <th class="r">Override</th><th>Remark</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div class="mixchk" id="mixchk"></div>
+
+        <div class="tot">
+          <table>
+            <tr><td class="k">Materials</td><td class="v" id="tMat"></td></tr>
+            <tr><td class="k">Labour</td><td class="v" id="tLab"></td></tr>
+            <tr><td class="k">Machinery</td><td class="v" id="tMac"></td></tr>
+            <tr><td class="k">Fuel</td><td class="v" id="tFue"></td></tr>
+            <tr class="hl"><td class="k">Total rate analysis</td><td class="v" id="tSub"></td></tr>
+            <tr class="hl"><td class="k">Rate per Cum (RA)</td><td class="v" id="tRaRate"></td></tr>
+            <tr><td class="k">Overhead
+              <input class="v" id="pOh" type="number" inputmode="decimal" step="0.5" min="0" value="10"
+                     style="width:54px;margin-left:6px" aria-label="Overhead percent"> %</td>
+              <td class="v" id="tOh"></td></tr>
+            <tr><td class="k">Profit
+              <input class="v" id="pPr" type="number" inputmode="decimal" step="0.5" min="0" value="15"
+                     style="width:54px;margin-left:6px" aria-label="Profit percent"> %</td>
+              <td class="v" id="tPr"></td></tr>
+          </table>
+          <div class="grand">
+            <div>
+              <div class="lbl">Quoted total for this item</div>
+              <div class="big" id="gTot">₹90,497.50</div>
+              <div class="per">Quoted rate per Cum &nbsp;<b id="gRate">₹9,049.75</b></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <span class="delta" id="delta">Baseline</span>
+              <button class="rst" id="reset" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teach">
+        <div class="tc">
+          <b>Consumption</b>
+          <code>res qty = BOQ qty × value</code>
+          <p>How much of the resource one unit of work swallows. Cement at 7.60 bags — 380 kg — per cum of concrete.</p>
+        </div>
+        <div class="tc">
+          <b>Productivity</b>
+          <code>res qty = BOQ qty ÷ value</code>
+          <p>How much work the resource does in a day. A mixer doing 12.5 cum a day. This is what you can actually watch on site.</p>
+        </div>
+        <div class="tc">
+          <b>Linked</b>
+          <code>machine-days × hrs/day × L/hr</code>
+          <p>Fuel tied to the machine burning it. Change the machine's productivity and the diesel follows by itself.</p>
+        </div>
+      </div>
+
+      <div class="doors">
+        <div class="door hi">
+          <div class="k">Live session</div>
+          <div class="p">₹999 <small>one-time</small></div>
+          <h3>Bring your own item. I price it with you.</h3>
+          <ul>
+            <li>One hour live, every Sunday 12:00–1:00 PM IST</li>
+            <li>Bring an item from a tender you are pricing now</li>
+            <li>We build its analysis together on screen</li>
+            <li>Join any future Sunday at no extra cost</li>
+          </ul>
+          <a class="btn o" href="https://payments.cashfree.com/forms/SHRIPAD">Register for ₹999</a>
+        </div>
+        <div class="door">
+          <div class="k">The software</div>
+          <div class="p">₹5,000 <small>one-time, no subscription</small></div>
+          <h3>Everything the padlocks are hiding</h3>
+          <ul>
+            <li>50 projects, unlimited BOQ items</li>
+            <li>Your own resource library with rate history</li>
+            <li>Quote on your RA rate or on the SSR/BOQ rate, and compare</li>
+            <li>Excel export with live formulas · runs offline</li>
+          </ul>
+          <a class="btn" href="https://payments.cashfree.com/forms/CIVILRA">Buy Civil RA Pro</a>
+        </div>
+      </div>
+
+      <p class="disc"><b>These rates are illustrative</b> — Nashik, December 2026. Productivity and
+      market rates vary by place, season and site condition. Anything you submit in a tender is your
+      own responsibility: check every figure against your own market before you quote.
+      This preview holds one item and saves nothing. &nbsp;·&nbsp;
+      <a href="/civilra/">Back to Civil RA</a></p>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var BOQ = 10;                 // Cum
+  var BASE_RATE = 9049.75;      // quoted rate per cum at Overhead 10% + Profit 15%
+  var fmt0 = new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  var fmt3 = new Intl.NumberFormat('en-IN',{minimumFractionDigits:3,maximumFractionDigits:3});
+  function money(n){ return '₹' + fmt0.format(n); }
+  function r2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+
+  // mode: 'cons' | 'prod' | 'link'
+  // kg = weight of one unit, used for the mix-weight check (0 = not part of the mix)
+  var LINES = [
+    {cat:'MATERIAL', name:'Cement',                unit:'bag', mode:'cons', val:7.60,  rate:390,  kg:50,   rem:'380 kg per cum, incl. wastage'},
+    {cat:'MATERIAL', name:'Sand, fine',            unit:'cum', mode:'cons', val:0.396, rate:2800, kg:1700, rem:'1.5 parts, bulk density 1700 kg/cum'},
+    {cat:'MATERIAL', name:'Stone aggregate 20 mm', unit:'cum', mode:'cons', val:0.792, rate:1500, kg:1600, rem:'3 parts, bulk density 1600 kg/cum'},
+    {cat:'MATERIAL', name:'Water',                 unit:'Ltr', mode:'cons', val:200,   rate:0.20, kg:1,    rem:'mixing and curing'},
+    {cat:'LABOUR',   name:'Mason (skilled)',       unit:'day', mode:'cons', val:0.17,  rate:900,  kg:0,    rem:''},
+    {cat:'LABOUR',   name:'Helper (unskilled)',    unit:'day', mode:'prod', val:0.5,   rate:600,  kg:0,    rem:'0.5 cum per helper-day'},
+    {cat:'LABOUR',   name:'Water carrier',         unit:'day', mode:'prod', val:1.25,  rate:550,  kg:0,    rem:''},
+    {cat:'MACHINERY',name:'Concrete mixer',        unit:'day', mode:'prod', val:12.5,  rate:1200, kg:0,    rem:'one bag capacity'},
+    {cat:'MACHINERY',name:'Needle vibrator',       unit:'day', mode:'prod', val:10,    rate:500,  kg:0,    rem:''}
+  ];
+  var DEF = JSON.parse(JSON.stringify(LINES));
+  function sameAsStd(i){
+    return state[i].mode===DEF[i].mode && Math.abs((+state[i].val)-(+DEF[i].val))<1e-9;
+  }
+  var state = JSON.parse(JSON.stringify(LINES));
+
+  var tb = document.getElementById('rows');
+
+  function machineOptions(i){
+    var o = '';
+    state.forEach(function(l,j){
+      if (j !== i && (l.cat === 'MACHINERY' || l.cat === 'LABOUR'))
+        o += '<option value="'+j+'">'+l.name+'</option>';
+    });
+    return o || '<option>— no machine on this item —</option>';
+  }
+
+  function render(){
+    var h = '';
+    state.forEach(function(l,i){
+      h += '<tr data-i="'+i+'">'
+        +  '<td><span class="pill '+l.cat+'">'+l.cat+'</span></td>'
+        +  '<td><div class="res">'+l.name+' <u>('+l.unit+')</u></div></td>'
+        +  '<td><select class="mode" data-i="'+i+'" aria-label="Mode for '+l.name+'">'
+        +    '<option value="cons"'+(l.mode==='cons'?' selected':'')+'>Consumption</option>'
+        +    '<option value="prod"'+(l.mode==='prod'?' selected':'')+'>Productivity</option>'
+        +    '<option value="link"'+(l.mode==='link'?' selected':'')
+        +      (l.cat==='FUEL'?'':' disabled')+'>Linked to machine'+(l.cat==='FUEL'?'':' — fuel only')+'</option>'
+        +  '</select></td>'
+        +  '<td class="r">'+(l.mode==='link'
+             ? '<span style="color:#9aa7b4;font-size:11.5px">linked</span>'
+             : '<input class="v" data-i="'+i+'" type="number" inputmode="decimal" step="any" min="0" value="'+l.val+'" aria-label="Value for '+l.name+'">'
+               + '<div class="std'+(sameAsStd(i)?'':' ch')+'">'+(sameAsStd(i)?'standard':'std '+DEF[i].val+(DEF[i].mode===l.mode?'':' ('+(DEF[i].mode==='cons'?'cons':'prod')+')'))+'</div>')+'</td>'
+        +  '<td class="r" data-rate="'+i+'"></td>'
+        +  '<td class="r" data-q="'+i+'"></td>'
+        +  '<td class="r" data-amt="'+i+'" style="font-weight:700"></td>'
+        +  '<td class="r"><input class="ov" data-i="'+i+'" type="number" inputmode="decimal" step="0.01" min="0" value="'+l.rate+'" aria-label="Rate override for '+l.name+'"></td>'
+        +  '<td><input class="rm" value="'+(l.rem||'')+'" placeholder="e.g. incl. 5% wastage, as per drawing..." aria-label="Remark for '+l.name+'"></td>'
+        +  '<td><button class="del" type="button" disabled title="Available in Civil RA Pro">✕</button></td>'
+        +  '</tr>';
+      if (l.mode === 'link'){
+        h += '<tr class="lnk"><td colspan="10"><div class="lnkbox">'
+          +  '<div><b>Linked machine</b><select class="lm" data-i="'+i+'">'+machineOptions(i)+'</select></div>'
+          +  '<div><b>Litres / hour</b><input class="lh" data-i="'+i+'" type="number" step="any" min="0" value="'+(l.lph||5)+'"></div>'
+          +  '<div><b>Hours / day</b><input class="hd" data-i="'+i+'" type="number" step="any" min="0" value="'+(l.hpd||8)+'"></div>'
+          +  '<div class="calc" data-calc="'+i+'"></div>'
+          +  '</div></td></tr>';
+      }
+    });
+    tb.innerHTML = h;
+    wire();
+    calc();
+  }
+
+  function resQty(l, i){
+    if (l.mode === 'cons') return BOQ * (+l.val || 0);
+    if (l.mode === 'prod') return (+l.val > 0) ? BOQ / (+l.val) : 0;
+    // linked
+    var m = state[l.link];
+    if (!m) return 0;
+    var md = (m.mode === 'cons') ? BOQ * (+m.val||0)
+           : (m.mode === 'prod' && +m.val > 0) ? BOQ / (+m.val) : 0;
+    return md * (+l.hpd||0) * (+l.lph||0);
+  }
+
+  function calc(){
+    var g = {MATERIAL:0, LABOUR:0, MACHINERY:0, FUEL:0};
+    state.forEach(function(l,i){
+      var q = resQty(l,i), a = r2(q * (+l.rate||0));
+      g[l.cat] += a;
+      var cq = tb.querySelector('[data-q="'+i+'"]');
+      if (cq) cq.textContent = fmt3.format(q);
+      var cr = tb.querySelector('[data-rate="'+i+'"]');
+      if (cr) cr.textContent = fmt0.format(+l.rate||0);
+      var ca = tb.querySelector('[data-amt="'+i+'"]');
+      if (ca) ca.textContent = fmt0.format(a);
+      var sd = tb.querySelector('tr[data-i="'+i+'"] .std');
+      if (sd){
+        var same = sameAsStd(i);
+        sd.className = 'std' + (same ? '' : ' ch');
+        sd.textContent = same ? 'standard'
+          : 'std ' + DEF[i].val + (DEF[i].mode===l.mode ? '' : ' ('+(DEF[i].mode==='cons'?'cons':'prod')+')');
+      }
+      var cc = tb.querySelector('[data-calc="'+i+'"]');
+      if (cc){
+        var m = state[l.link];
+        var md = 0;
+        if (m) md = (m.mode==='cons') ? BOQ*(+m.val||0) : (+m.val>0 ? BOQ/(+m.val) : 0);
+        cc.textContent = '= ' + fmt3.format(md) + ' machine-days × ' + (+l.hpd||0)
+                       + ' hrs × ' + (+l.lph||0) + ' L/hr = ' + fmt3.format(q) + ' ' + l.unit;
+      }
+    });
+
+    var mat=r2(g.MATERIAL), lab=r2(g.LABOUR), mac=r2(g.MACHINERY), fue=r2(g.FUEL);
+    var sub=r2(mat+lab+mac+fue);                 // total rate analysis
+    var raRate=sub/BOQ;                          // base rate per unit
+    var oh=(parseFloat(document.getElementById('pOh').value)||0);
+    var pr=(parseFloat(document.getElementById('pPr').value)||0);
+    // Civil RA: quotedRate = baseRate x (1 + overheadPct/100 + profitPct/100)
+    var per=r2(raRate * (1 + oh/100 + pr/100));
+    var tot=r2(per*BOQ);
+    var ohAmt=r2(sub*oh/100), prAmt=r2(sub*pr/100);
+
+    document.getElementById('tMat').textContent=money(mat);
+    document.getElementById('tLab').textContent=money(lab);
+    document.getElementById('tMac').textContent=money(mac);
+    document.getElementById('tFue').textContent=money(fue);
+    document.getElementById('tSub').textContent=money(sub);
+    document.getElementById('tRaRate').textContent=money(r2(raRate));
+    document.getElementById('tOh').textContent=money(ohAmt);
+    document.getElementById('tPr').textContent=money(prAmt);
+    document.getElementById('gTot').textContent=money(tot);
+    document.getElementById('gRate').textContent=money(per);
+    document.getElementById('sBoq').textContent=money(tot);
+    document.getElementById('sComp').textContent=money(tot);
+
+    // mix-weight check: cement + sand + aggregate + water, per unit of concrete
+    var kgTot=0;
+    state.forEach(function(l,i){ if(+l.kg>0) kgTot += resQty(l,i)*(+l.kg); });
+    var mt=kgTot/BOQ/1000;
+    var mc=document.getElementById('mixchk');
+    var okBand = mt>=2.35 && mt<=2.65;
+    mc.className='mixchk '+(okBand?'ok':'warn');
+    mc.innerHTML='<span class="tag">Mix check</span> One cum of this concrete weighs <b>'
+      + mt.toFixed(3) + ' MT</b> &nbsp;·&nbsp; cement <b>'
+      + (resQty(state[0],0)/BOQ*(+state[0].kg)).toFixed(0) + ' kg/cum</b> &nbsp;·&nbsp; '
+      + (okBand ? 'within the normal 2.35 – 2.65 MT for concrete.'
+                : 'outside the normal 2.35 – 2.65 MT for concrete — check your consumption figures.');
+
+    var d=document.getElementById('delta'), diff=r2(per-BASE_RATE);
+    if (Math.abs(diff)<0.005){ d.className='delta'; d.textContent='Baseline'; }
+    else {
+      var p=(diff/BASE_RATE)*100;
+      d.className='delta '+(diff>0?'up':'down');
+      d.textContent=(diff>0?'▲ ₹':'▼ ₹')+fmt0.format(Math.abs(diff))+'/cum  ('
+                   +(diff>0?'+':'−')+Math.abs(p).toFixed(2)+'%)';
+    }
+  }
+
+  function wire(){
+    tb.querySelectorAll('select.mode').forEach(function(s){
+      s.addEventListener('change', function(){
+        var i=+s.getAttribute('data-i'), l=state[i], was=l.mode;
+        l.mode=s.value;
+        if ((was==='cons'&&l.mode==='prod')||(was==='prod'&&l.mode==='cons')){
+          var v=parseFloat(l.val)||0;
+          l.val = v>0 ? Math.round((1/v)*1e6)/1e6 : 0;   // reciprocal: 0.17 day/cum = 5.882353 cum/day
+        }
+        if (l.mode==='link'){
+          l.lph=l.lph||5; l.hpd=l.hpd||8;
+          var first=null;
+          state.forEach(function(x,j){ if(first===null&&j!==i&&(x.cat==='MACHINERY'||x.cat==='LABOUR')) first=j; });
+          l.link=(l.link!=null&&l.link!==i)?l.link:first;
+        }
+        render();
+      });
+    });
+    tb.querySelectorAll('input.v').forEach(function(el){
+      el.addEventListener('input',function(){ state[+el.getAttribute('data-i')].val=parseFloat(el.value)||0; el.classList.add('t'); calc(); });
+      el.addEventListener('focus',function(){ el.select(); });
+    });
+    tb.querySelectorAll('input.ov').forEach(function(el){
+      el.addEventListener('input',function(){ state[+el.getAttribute('data-i')].rate=parseFloat(el.value)||0; el.classList.add('t'); calc(); });
+      el.addEventListener('focus',function(){ el.select(); });
+    });
+    tb.querySelectorAll('select.lm').forEach(function(el){
+      el.addEventListener('change',function(){ state[+el.getAttribute('data-i')].link=+el.value; calc(); });
+    });
+    tb.querySelectorAll('input.lh').forEach(function(el){
+      el.addEventListener('input',function(){ state[+el.getAttribute('data-i')].lph=parseFloat(el.value)||0; calc(); });
+    });
+    tb.querySelectorAll('input.hd').forEach(function(el){
+      el.addEventListener('input',function(){ state[+el.getAttribute('data-i')].hpd=parseFloat(el.value)||0; calc(); });
+    });
+  }
+
+  ['pOh','pPr'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',function(){ el.classList.add('t'); calc(); });
+    el.addEventListener('focus',function(){ el.select(); });
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    state=JSON.parse(JSON.stringify(DEF));
+    document.getElementById('pOh').value='10';
+    document.getElementById('pPr').value='15';
+    document.getElementById('pOh').classList.remove('t');
+    document.getElementById('pPr').classList.remove('t');
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
