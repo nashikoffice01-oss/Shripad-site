@@ -214,6 +214,7 @@ footer .fb{font-size:20px;font-weight:700;color:#fff}
 /* Contact buttons on every page: WhatsApp = quick chat, Email = enquiries */
 .contact-float{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .contact-float a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:13px 18px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.cf-try{background:#F28C28;color:#fff}
 .contact-float svg{width:22px;height:22px;fill:currentColor;flex-shrink:0}
 .cf-wa{background:#25D366;color:#fff}.cf-wa:hover{background:#1ebe5b}
 .cf-mail{background:var(--orange);color:var(--navy)}.cf-mail:hover{background:var(--orange-d);color:#fff}

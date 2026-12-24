@@ -206,8 +206,9 @@
   <div class="nav-inner">
     <a class="brand" href="/civilra/">Civil <span>RA</span></a>
     <nav class="nav-links">
-      <a href="#get">Get Civil RA</a>
       <a href="#features">Features</a>
+      <a href="#gallery">Screens</a>
+      <a href="/civilra/try.html" target="_blank" rel="noopener">Try it</a>
       <a href="#pricing">Pricing</a>
       <a href="#tutorials">Tutorials</a>
       <a href="#faq">FAQ</a>
@@ -230,8 +231,8 @@
       <div class="fact">✔ Free Student edition at the Sunday workshop</div>
     </div>
     <div class="hero-ctas">
-      <a class="btn" href="#pricing">Get Civil RA Pro<small>₹5,000 · one-time licence</small></a>
-      <a class="btn btn-ghost" href="/webinar.html">Free Sunday Workshop</a>
+      <a class="btn" href="/civilra/try.html" target="_blank" rel="noopener">Try it in your browser<small>One real item · nothing installed</small></a>
+      <a class="btn btn-ghost" href="#pricing">Get Civil RA Pro — ₹5,000</a>
     </div>
     <p class="hero-note">New to Civil RA? Join the free live workshop any Sunday and take the Student edition away with you.</p>
 
@@ -331,6 +332,121 @@
     <p class="fine"><b>Corporate</b> adds a Contractor Budget template: cost codes, subcontract resources, provisional sums, preliminaries, contingency and a budget-by-cost-code Excel report.</p>
   </div>
 </section>
+
+
+
+<style>
+#gallery .gwrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:26px}
+.gcard{background:#fff;border:1px solid var(--line,#e3e8ee);border-radius:12px;overflow:hidden;
+  cursor:zoom-in;box-shadow:0 6px 18px rgba(15,42,68,.07);transition:transform .15s,box-shadow .15s}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,42,68,.14)}
+.gcard img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line,#e3e8ee)}
+.gcap{padding:13px 16px 16px}
+.gcap b{display:block;color:var(--navy,#0f2a44);font-size:15.5px;margin-bottom:3px}
+.gcap span{color:var(--muted,#5b6775);font-size:13px;line-height:1.5}
+.gnote{font-size:13px;color:var(--muted,#5b6775);margin-top:18px}
+#glb{position:fixed;inset:0;background:rgba(10,22,36,.94);z-index:200;display:none;
+  align-items:center;justify-content:center;padding:24px}
+#glb.on{display:flex}
+#glb img{max-width:100%;max-height:78vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#glb .lbox{max-width:1400px;width:100%;text-align:center}
+#glb .lcap{color:#fff;margin-top:14px;font-size:15px}
+#glb .lcap b{color:var(--orange,#f28c28)}
+#glb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:none;
+  width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;line-height:1}
+#glb button:hover{background:rgba(255,255,255,.26)}
+#glbX{top:20px;right:20px}#glbP{left:18px;top:50%;margin-top:-23px}#glbN{right:18px;top:50%;margin-top:-23px}
+@media(max-width:620px){#glb button{width:40px;height:40px;font-size:19px}}
+</style>
+
+<section id="gallery">
+  <div class="gwrap">
+    <h2>Inside Civil RA</h2>
+    <p class="sub">Real screens from a real project &mdash; a G+1 residential bungalow, 36 BOQ items. Click any screen to see it full size.</p>
+    <div class="ggrid" id="ggrid"></div>
+    <p class="gnote">Figures shown are from a sample project. Rates and productivity vary by place, season and site condition &mdash; what you submit in a tender is your own responsibility.</p>
+  </div>
+</section>
+
+<div id="glb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button id="glbX" type="button" aria-label="Close">&times;</button>
+  <button id="glbP" type="button" aria-label="Previous">&#8249;</button>
+  <button id="glbN" type="button" aria-label="Next">&#8250;</button>
+  <div class="lbox"><img id="glbI" alt=""><div class="lcap" id="glbC"></div></div>
+</div>
+
+<script>
+(function(){
+  var SHOTS=[
+   ["01-boq-items","BOQ Items","Your whole tender in one list \u2014 item number, quantity, the BOQ rate, your analysed rate, the quoted rate and the variance on every line."],
+   ["02-rate-analysis","Rate Analysis \u2014 resource build-up","Build the rate from material, labour, machinery and fuel. Enter productivity or consumption. Diesel is linked to the machine that burns it and follows it automatically."],
+   ["03-resource-rates","Resource Rates","Your own rate library for the project, each resource carrying a dated history so you can see what cement did this year."],
+   ["04-budget-summary","Budget Summary","The project rolled up \u2014 labour, material and plant as a share of budget, and a breakdown by cost code."],
+   ["05-tender-markup","Tender markup and quoted price","Set overhead and profit, choose whether to quote off your analysed rate or the BOQ rate, and read the total quoted price."]
+  ];
+  var g=document.getElementById('ggrid'), lb=document.getElementById('glb'),
+      li=document.getElementById('glbI'), lc=document.getElementById('glbC'), cur=0;
+  g.innerHTML=SHOTS.map(function(s,i){
+    return '<figure class="gcard" data-i="'+i+'" tabindex="0">'
+      +'<img src="/civilra/shots/'+s[0]+'.jpg" alt="Civil RA \u2014 '+s[1]+'" loading="lazy" width="1400" height="787">'
+      +'<figcaption class="gcap"><b>'+s[1]+'</b><span>'+s[2]+'</span></figcaption></figure>';
+  }).join('');
+  function show(i){
+    cur=(i+SHOTS.length)%SHOTS.length;
+    li.src='/civilra/shots/'+SHOTS[cur][0]+'.jpg';
+    li.alt='Civil RA \u2014 '+SHOTS[cur][1];
+    lc.innerHTML='<b>'+SHOTS[cur][1]+'</b> \u2014 '+SHOTS[cur][2];
+    lb.classList.add('on'); document.body.style.overflow='hidden';
+  }
+  function hide(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  g.addEventListener('click',function(e){
+    var c=e.target.closest('.gcard'); if(c) show(+c.getAttribute('data-i'));
+  });
+  g.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var c=e.target.closest('.gcard'); if(c){ e.preventDefault(); show(+c.getAttribute('data-i')); }
+  });
+  document.getElementById('glbX').addEventListener('click',hide);
+  document.getElementById('glbP').addEventListener('click',function(){show(cur-1);});
+  document.getElementById('glbN').addEventListener('click',function(){show(cur+1);});
+  lb.addEventListener('click',function(e){ if(e.target===lb) hide(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')hide();
+    if(e.key==='ArrowLeft')show(cur-1);
+    if(e.key==='ArrowRight')show(cur+1);
+  });
+})();
+</script>
+
+<section id="builtby">
+  <div class="wrap" style="display:flex;gap:30px;align-items:center;flex-wrap:wrap">
+    <img src="/shripad-site.jpg" alt="Er. Shripad Khaparde on a project site" width="230" height="288"
+         style="flex:0 0 230px;width:230px;height:auto;border-radius:14px;box-shadow:0 12px 30px rgba(15,42,68,.22)">
+    <div style="flex:1;min-width:290px">
+      <h2 style="margin-bottom:10px">The estimator who built it</h2>
+      <p class="lead" style="margin-bottom:14px">I have priced tenders for 32 years &mdash; in India and in Oman.
+      Buildings, roads, water supply, factory and plant work. I built Civil RA because I needed it myself, and
+      nothing on the market worked the way an estimator actually works.</p>
+      <p style="margin-bottom:14px">I have lost a tender because a rate was built wrong at midnight, and won
+      others because it was built right. That is the whole reason this software exists.</p>
+      <p class="fine" style="margin-bottom:14px"><b>Er. Shripad Khaparde</b> &middot; B.E. (Civil), MBA &middot;
+      IIT Kharagpur certification &middot; Planning Head, Forcon Infra Pvt. Ltd., Nashik &middot; 32+ years in
+      Estimation, Tendering, Planning &amp; Budgeting &mdash; India &amp; Oman</p>
+      <p style="margin-bottom:0"><b>I answer every message myself.</b>
+      <a href="https://wa.me/919960367890" style="color:var(--orange-d);font-weight:600">WhatsApp +91 99603 67890</a>
+      &nbsp;&middot;&nbsp;
+      <a href="mailto:nashikoffice01@gmail.com?subject=Civil%20RA%20question" style="color:var(--orange-d);font-weight:600">Email</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <h2>Not sure yet? Price a real item first.</h2>
+  <p>RCC M20 in slab and beam, with the rates open for editing. One minute, nothing installed.</p>
+  <a class="btn" href="/civilra/try.html" target="_blank" rel="noopener">Open the rate analysis</a>
+</div>
 
 <section class="alt" id="pricing">
   <div class="wrap">
@@ -515,7 +631,7 @@
     }).join('');
   })();
 </script>
-<div class="contact-float"><a class="cf-wa" href="https://wa.me/919960367890?text=Hello%20Er.%20Shripad%2C%20I%20am%20on%20your%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.12c-.25.69-1.45 1.32-2 1.37-.51.05-1 .24-3.37-.7-2.84-1.12-4.65-4.03-4.79-4.22-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.25.59.84 2.05.91 2.2.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.37-.44.5-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.18 1.39z"/></svg><span>Chat on WhatsApp</span></a><a class="cf-mail" href="mailto:nashikoffice01@gmail.com?subject=Enquiry%20from%20website" aria-label="Email us"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Email us</span></a></div>
+<div class="contact-float"><a class="cf-try" href="/civilra/try.html" target="_blank" rel="noopener" aria-label="Try Civil RA in your browser"><svg viewBox="0 0 24 24"><path d="M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v3h12V5H6zm0 5v2h2v-2H6zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2zM6 14v2h2v-2H6zm4 0v2h2v-2h-2zm4 0v2h4v-6h-4v6z"/></svg><span>Try Civil RA</span></a><a class="cf-wa" href="https://wa.me/919960367890?text=Hello%20Er.%20Shripad%2C%20I%20am%20on%20your%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.12c-.25.69-1.45 1.32-2 1.37-.51.05-1 .24-3.37-.7-2.84-1.12-4.65-4.03-4.79-4.22-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.25.59.84 2.05.91 2.2.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.37-.44.5-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.18 1.39z"/></svg><span>Chat on WhatsApp</span></a><a class="cf-mail" href="mailto:nashikoffice01@gmail.com?subject=Enquiry%20from%20website" aria-label="Email us"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Email us</span></a></div>
 <style>
 #mp-bg{position:fixed;inset:0;background:rgba(15,42,68,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
 #mp-box{background:#fff;border-radius:14px;max-width:380px;width:100%;padding:22px;font-family:Poppins,Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35)}
