@@ -30,6 +30,10 @@ a{color:var(--orange-d)}
 .app{display:flex;min-height:100vh}
 
 /* ---------- sidebar ---------- */
+.backlk{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;
+  text-decoration:none;font-weight:700;font-size:13px;padding:7px 13px;border-radius:7px;
+  white-space:nowrap;flex:0 0 auto}
+.backlk:hover{background:#F28C28}
 .side{flex:0 0 186px;background:var(--navy);color:#c9d6e2;display:flex;flex-direction:column}
 .side .logo{padding:16px 16px 14px;border-bottom:1px solid #1d3c5c}
 .side .logo b{display:block;color:#fff;font-size:16px;letter-spacing:.2px}
@@ -155,7 +159,7 @@ tr.lnk td{background:#fafcfe;padding:10px 14px}
 .tc p{font-size:12px;color:var(--muted)}
 
 /* doors */
-.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 0}
+.doors{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0 0;max-width:620px}
 .door{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column}
 .door.hi{border:2px solid var(--orange)}
 .door .k{font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;font-weight:700;color:var(--muted)}
@@ -219,6 +223,7 @@ tr.lnk td{background:#fafcfe;padding:10px 14px}
   <div class="main">
 
     <div class="bar">
+      <a class="backlk" href="/civilra/">&#8592; Back to Civil RA</a>
       <select class="sel" disabled>
         <option>Demo Project — RCC M20 in slab and beam</option>
       </select>
@@ -319,18 +324,6 @@ tr.lnk td{background:#fafcfe;padding:10px 14px}
       </div>
 
       <div class="doors">
-        <div class="door hi">
-          <div class="k">Live session</div>
-          <div class="p">₹999 <small>one-time</small></div>
-          <h3>Bring your own item. I price it with you.</h3>
-          <ul>
-            <li>One hour live, every Sunday 12:00–1:00 PM IST</li>
-            <li>Bring an item from a tender you are pricing now</li>
-            <li>We build its analysis together on screen</li>
-            <li>Join any future Sunday at no extra cost</li>
-          </ul>
-          <a class="btn o" href="https://payments.cashfree.com/forms/SHRIPAD">Register for ₹999</a>
-        </div>
         <div class="door">
           <div class="k">The software</div>
           <div class="p">₹5,000 <small>one-time, no subscription</small></div>

@@ -97,6 +97,20 @@
 .cf-try{background:#F28C28;color:#fff}
 @media(max-width:700px){.contact-float{bottom:14px;right:14px}.contact-float a{padding:14px}.contact-float a span{display:none}}
 </style>
+<style>
+footer .fwrap{max-width:1180px;margin:0 auto;padding:40px 20px 10px;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:26px;text-align:left}
+footer .fcol b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.6px;
+  margin-bottom:11px;padding-bottom:7px;border-bottom:2px solid #F28C28}
+footer .fcol a{display:block;padding:4px 0;font-size:15px;font-weight:500;
+  text-decoration:none;line-height:1.45;opacity:.85}
+footer .fcol a:hover{opacity:1}
+footer .fbase{max-width:1180px;margin:0 auto;padding:20px 20px 6px;
+  border-top:1px solid rgba(128,128,128,.25);font-size:14px;line-height:1.9}
+@media(max-width:860px){footer .fwrap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .fwrap{grid-template-columns:1fr;gap:20px}
+  footer .fcol a{padding:6px 0}.cf-mail{display:none}}
+</style>
 </head>
 <body>
 
@@ -206,9 +220,44 @@
 </div>
 
 <footer>
-  Questions? WhatsApp <a href="https://wa.me/919960367890">+91 99603 67890</a> • Email <a href="mailto:nashikoffice01@gmail.com">nashikoffice01@gmail.com</a><br>
-  <a href="https://www.shripadkhaparde.in/civilra/" target="_blank" rel="noopener">Civil RA</a> • <a href="https://www.shripadkhaparde.in/" target="_blank" rel="noopener">Home</a> • <a href="https://www.shripadkhaparde.in/civilra/terms.html" target="_blank" rel="noopener">Terms</a> • <a href="https://www.shripadkhaparde.in/civilra/privacy.html" target="_blank" rel="noopener">Privacy</a><br>
-  © 2026 Civil RA — Rate Analysis Software · <a href="https://www.shripadkhaparde.in/civilra/" target="_blank" rel="noopener">shripadkhaparde.in/civilra</a>
+  <div class="fwrap">
+    <div class="fcol">
+      <b>Civil RA</b>
+      <a href="/civilra/#watch">Watch the video</a>
+      <a href="/civilra/try.html" target="_blank" rel="noopener">Try in your browser</a>
+      <a href="/civilra/#gallery">Screens</a>
+      <a href="/civilra/#pricing">Pricing</a>
+      <a href="/civilra/#faq">FAQ</a>
+    </div>
+    <div class="fcol">
+      <b>Learn — free</b>
+      <a href="/civilra/get-civil-ra.html">Student edition</a>
+      <a href="/rate-analysis/">Rate analysis study guide</a>
+      <a href="/civilra/Civil_RA_Pamphlet.pdf">Pamphlet (PDF)</a>
+      <a href="/civilra/#tutorials">Video tutorials</a>
+      <a href="/webinar.html">Free Sunday workshop</a>
+      <a href="/civilra/#request">Request a rate analysis</a>
+    </div>
+    <div class="fcol">
+      <b>Products</b>
+      <a href="/civilra/">Civil RA — rate analysis</a>
+      <a href="/bbs/">Civil BBS Optimiser — steel</a>
+      <a href="/">About me</a>
+    </div>
+    <div class="fcol">
+      <b>Contact</b>
+      <a href="https://wa.me/919960367890" target="_blank" rel="noopener">WhatsApp +91 99603 67890</a>
+      <a href="mailto:nashikoffice01@gmail.com">nashikoffice01@gmail.com</a>
+      <a href="https://www.linkedin.com/in/shripad-khaparde115268/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/civilra/support.html">Support</a>
+      <a href="/civilra/terms.html">Terms</a>
+      <a href="/civilra/privacy.html">Privacy</a>
+    </div>
+  </div>
+  <div class="fbase">
+    <b>Er. Shripad Khaparde</b> · B.E. (Civil), MBA · IIT Kharagpur certification · 32+ years, India &amp; Oman<br>
+    © <span id="year"></span> All rights reserved.
+  </div>
 </footer>
 
 <div class="sticky">
@@ -256,5 +305,6 @@
   tick();
 </script>
 <div class="contact-float"><a class="cf-try" href="/civilra/try.html" target="_blank" rel="noopener" aria-label="Try Civil RA in your browser"><svg viewBox="0 0 24 24"><path d="M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v3h12V5H6zm0 5v2h2v-2H6zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2zM6 14v2h2v-2H6zm4 0v2h2v-2h-2zm4 0v2h4v-6h-4v6z"/></svg><span>Try Civil RA</span></a></div>
+<script>var _y=document.getElementById("year");if(_y)_y.textContent=new Date().getFullYear();</script>
 </body>
 </html>

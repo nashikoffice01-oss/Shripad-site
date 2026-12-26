@@ -220,3 +220,20 @@ footer .fb{font-size:20px;font-weight:700;color:#fff}
 .cf-mail{background:var(--orange);color:var(--navy)}.cf-mail:hover{background:var(--orange-d);color:#fff}
 @media(max-width:640px){.contact-float{bottom:14px;right:14px}.contact-float a{padding:14px}.contact-float a span{display:none}
  body.has-sticky .contact-float{bottom:82px}}
+
+/* Footer sitemap: four columns, stacked on a phone */
+footer .fwrap{max-width:1180px;margin:0 auto;padding:40px 20px 10px;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:26px;text-align:left}
+footer .fcol b{display:block;color:var(--navy);font-size:14px;text-transform:uppercase;
+  letter-spacing:.6px;margin-bottom:11px;padding-bottom:7px;border-bottom:2px solid var(--orange)}
+footer .fcol a{display:block;padding:4px 0;font-size:15px;font-weight:500;color:var(--muted);
+  text-decoration:none;line-height:1.45}
+footer .fcol a:hover{color:var(--orange-d)}
+footer .fbase{max-width:1180px;margin:0 auto;padding:20px 20px 6px;border-top:1px solid #e3e8ee;
+  font-size:14px;line-height:1.9}
+@media(max-width:860px){footer .fwrap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){
+  footer .fwrap{grid-template-columns:1fr;gap:20px}
+  footer .fcol a{padding:6px 0}
+  .cf-mail{display:none}            /* phone: Try + WhatsApp only */
+}
