@@ -191,6 +191,17 @@
   ]
 }
 </script>
+<style>
+footer .fwrap.f3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){footer .fwrap.f3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .fwrap.f3{grid-template-columns:1fr}}
+.hero-split{display:grid;grid-template-columns:1.04fr .96fr;gap:34px;align-items:center}
+.hero-vid{border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.34);background:#071a2c}
+.hero-vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.hero-vid span{display:block;background:rgba(255,255,255,.08);color:#cfe0ef;font-size:13.5px;
+  padding:9px 14px;text-align:center}
+@media(max-width:900px){.hero-split{grid-template-columns:1fr;gap:22px}.hero-vid{order:-1}}
+</style>
 </head>
 <body class="has-sticky">
 
@@ -198,7 +209,7 @@
   <div class="nav-inner">
     <a class="brand" href="/civilra/pro.html">Civil <span>RA</span></a>
     <nav class="nav-links">
-      <a href="#watch">Watch</a>
+      <a href="#top">Watch</a>
       <a href="#tryit">Try it</a>
       <a href="#gallery">Screens</a>
       <a href="#pricing">Pricing</a>
@@ -210,7 +221,8 @@
 </header>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-split">
+    <div class="hero-copy">
     <span class="tag">RATE ANALYSIS SOFTWARE FOR BOQ ESTIMATORS</span>
     <h1>Prepare your BOQ rate analysis in <span>one file</span>, offline.</h1>
     <p class="lead">Import your BOQ, build Labour–Material–Plant rates item by item, and get a tender-ready quoted rate. No installation. Your data stays on your computer.</p>
@@ -237,21 +249,15 @@
     </div>
 
     <div class="byline"><b>by Er. Shripad Khaparde</b> · B.E. (Civil), MBA · IIT Kharagpur certification<br>32+ years in Estimation, Tendering, Planning &amp; Budgeting — India &amp; Oman</div>
+    </div>
+    <div class="hero-vid">
+      <iframe src="https://www.youtube.com/embed/2dEli_EMbjc" title="Civil RA — Introduction"
+              allowfullscreen loading="lazy"></iframe>
+      <span>Sixty seconds on what it does</span>
+    </div>
   </div>
 </header>
 
-
-<section id="watch" class="alt">
-  <div class="wrap" style="max-width:880px;text-align:center">
-    <h2>Sixty seconds on what it does</h2>
-    <p class="sub">What Civil RA is, and why an estimator built it this way.</p>
-    <div style="margin-top:24px;border-radius:12px;overflow:hidden;box-shadow:0 14px 36px rgba(15,42,68,.18)">
-      <iframe src="https://www.youtube.com/embed/2dEli_EMbjc" title="Civil RA — Introduction"
-              allowfullscreen loading="lazy"
-              style="width:100%;aspect-ratio:16/9;border:0;display:block"></iframe>
-    </div>
-  </div>
-</section>
 
 <section id="tryit">
   <div class="wrap" style="max-width:880px;text-align:center">
@@ -528,17 +534,6 @@
 </section>
 
 
-<section id="tutorials">
-  <div class="wrap">
-    <h2>Learn Civil RA</h2>
-    <p class="sub">Videos and step-by-step guides you can follow while you work.</p>
-    <div class="grid" id="videos" style="margin-bottom:16px"></div>
-    <!-- PDF cards are hidden until the new Tutorial and Pamphlet are uploaded. To show them, delete style="display:none" on the next line. -->
-    
-    <p class="fine">More lessons on the <a href="https://www.youtube.com/channel/UCmdS6yATRdiKbWFglmA9eAA" target="_blank" rel="noopener" style="color:var(--orange-d);font-weight:600">YouTube channel</a>.</p>
-  </div>
-</section>
-
 <section class="alt">
   <div class="wrap">
     <h2>Built around how you already work</h2>
@@ -585,10 +580,10 @@
   <a class="btn btn-navy" href="#pricing">Get Civil RA Pro — ₹5,000</a>
 </div>
 <footer id="contact">
-  <div class="fwrap" style="grid-template-columns:repeat(3,1fr)">
+  <div class="fwrap f3">
     <div class="fcol">
       <b>Civil RA Pro</b>
-      <a href="#watch">Watch the video</a>
+      <a href="#top">Watch the video</a>
       <a href="/civilra/try.html" target="_blank" rel="noopener">Try in your browser</a>
       <a href="#gallery">Screens</a>
       <a href="#pricing">Pricing</a>
